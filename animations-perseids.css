@@ -1,0 +1,115 @@
+/* Responsive framing shared by the catalogue and the creature pages. */
+.creature-niche, .niche {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.creature-niche img, .niche img {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  width: var(--sprite-width, 100%);
+  height: auto;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  transform: translate(var(--sprite-x, -50%), var(--sprite-y, -50%));
+  transform-origin: center;
+  image-rendering: pixelated;
+  pointer-events: none;
+  transition: transform .2s ease, filter .2s ease;
+}
+
+.niche .niche-trigger:hover img,
+.creature-card:hover .creature-niche img {
+  transform: translate(var(--sprite-x, -50%), var(--sprite-y, -50%)) scale(1.03);
+  filter: brightness(1.06);
+}
+
+.creature-card { min-width: 0; }
+.creature-card .creature-niche { z-index: 2; }
+
+.card-preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: zoom-in;
+  z-index: 2;
+}
+
+.card-preview:focus-visible, .niche-trigger:focus-visible {
+  outline: 2px solid var(--ice, #adc6e5);
+  outline-offset: -3px;
+}
+
+.creature-card .card-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.creature-card .card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.creature-card .btn-consult { position: static; }
+
+/* Carré fixe 768x768 px avec cadre autour du carré (sans rectangle extérieur) */
+.animation-dialog {
+  width: 768px;
+  height: 768px;
+  max-width: 96vw;
+  max-height: 96vh;
+  padding: 0;
+  margin: auto;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.animation-dialog::backdrop {
+  background: rgba(0, 0, 0, .82);
+}
+
+.animation-stage {
+  position: relative;
+  width: 768px;
+  height: 768px;
+  background: #050f1f;
+  border: 1px solid #617a98;
+  box-shadow: 0 0 0 5px #071326, 0 0 0 6px #294160, 0 28px 60px rgba(0, 0, 0, .65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.animation-dialog img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  image-rendering: pixelated;
+  transform: none;
+}
+
+.animation-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  padding: .4rem .8rem;
+  color: #e6eef8;
+  background: rgba(41, 65, 96, .85);
+  border: 1px solid #617a98;
+  cursor: pointer;
+}

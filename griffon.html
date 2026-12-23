@@ -307,6 +307,7 @@ a.logo{color:var(--snow);text-decoration:none}
   .menu a{font-size:.78rem;letter-spacing:.14em}
 }
 </style>
+<link rel="stylesheet" href="animations-perseids.css">
 </head>
 
 <body><div class="site" lang="fr">
@@ -340,35 +341,16 @@ a.logo{color:var(--snow);text-decoration:none}
         <div class="rule" aria-hidden="true"><span></span><i></i><span></span></div>
 
         <div class="plates">
-          <figure class="plate">
+
+<figure class="plate">
             <div class="niche">
               <span class="numeral" aria-hidden="true">I</span>
-              <button type="button" class="niche-trigger" data-gif="assets/img/griffon-repos.gif" data-caption="Griffon — repos" aria-label="Afficher l’animation Griffon repos en grand">
-                <img src="assets/img/griffon-repos.gif" width="512" height="512" alt="Griffon repos.">
-              </button>
-            </div><figcaption><span class="pose">repos</span></figcaption>
-          </figure>
-
-          <figure class="plate">
-            <div class="niche">
-              <span class="numeral" aria-hidden="true">II</span>
-              <button type="button" class="niche-trigger" data-gif="assets/img/griffon-marche.gif" data-caption="Griffon — marche" aria-label="Afficher l’animation Griffon marche en grand">
-                <img src="assets/img/griffon-marche.gif" width="512" height="512" alt="Griffon marche.">
-              </button>
-            </div><figcaption><span class="pose">marche</span></figcaption>
-          </figure>
-
-          <figure class="plate">
-            <div class="niche">
-              <span class="numeral" aria-hidden="true">III</span>
               <button type="button" class="niche-trigger" data-gif="assets/img/griffon-vol.gif" data-caption="Griffon — vol" aria-label="Afficher l’animation Griffon vol en grand">
                 <img src="assets/img/griffon-vol.gif" width="512" height="512" alt="Griffon vol.">
               </button>
             </div><figcaption><span class="pose">vol</span></figcaption>
           </figure>
-        </div>
-
-        <p class="intro"><span class="dropcap">A</span>pparu en Élam et en Égypte dès la fin du IVe millénaire av. J.-C., le griffon traverse les civilisations antiques comme gardien des gisements d'or et compagnon des divinités. Considéré au Moyen Âge comme un oiseau bien réel dans les bestiaires et les récits de voyage, ce fauve hiéracocéphale s'impose durablement dans l'art roman, l'héraldique et l'imaginaire fantastique.</p>
+</div><p class="intro"><span class="dropcap">A</span>pparu en Élam et en Égypte dès la fin du IVe millénaire av. J.-C., le griffon traverse les civilisations antiques comme gardien des gisements d'or et compagnon des divinités. Considéré au Moyen Âge comme un oiseau bien réel dans les bestiaires et les récits de voyage, ce fauve hiéracocéphale s'impose durablement dans l'art roman, l'héraldique et l'imaginaire fantastique.</p>
 
         <div class="rule" aria-hidden="true"><span></span><i></i><span></span></div>
 
@@ -407,91 +389,7 @@ a.logo{color:var(--snow);text-decoration:none}
 
 </div>
 
-<div class="gif-overlay" id="gifOverlay" role="dialog" aria-modal="true" aria-label="Aperçu du GIF" hidden>
-  <img class="gif-overlay__img" id="gifOverlayImg" src="" alt="">
-</div>
 
-<script>
-(function () {
-  const SPRITE_SPECS = {"arbre-attaque.gif": {"scale": 0.6935, "cx_norm": 0.0005, "cy_norm": -0.145}, "arbre-dégât.gif": {"scale": 0.7157, "cx_norm": -0.0005, "cy_norm": -0.1382}, "arbre-repos.gif": {"scale": 0.7232, "cx_norm": 0.0, "cy_norm": -0.145}, "cheval-marin-nage-II.gif": {"scale": 1.0, "cx_norm": 0.001, "cy_norm": -0.0635}, "cheval-marin-nage.gif": {"scale": 1.0, "cx_norm": 0.0, "cy_norm": -0.0605}, "cheval-marin-repos.gif": {"scale": 1.0, "cx_norm": 0.0, "cy_norm": -0.0615}, "dame-blanche-pleure.gif": {"scale": 1.0, "cx_norm": 0.0, "cy_norm": -0.0742}, "dame-blanche-repos.gif": {"scale": 1.0, "cx_norm": 0.0, "cy_norm": -0.0791}, "dame-blanche-vol.gif": {"scale": 1.0, "cx_norm": -0.001, "cy_norm": -0.0557}, "gnome-course.gif": {"scale": 1.0, "cx_norm": -0.0039, "cy_norm": 0.0137}, "gnome-marche.gif": {"scale": 1.0, "cx_norm": 0.002, "cy_norm": 0.0107}, "gnome-repos.gif": {"scale": 1.0, "cx_norm": 0.0, "cy_norm": 0.0049}, "griffon-vol.gif": {"scale": 1.0, "cx_norm": -0.001, "cy_norm": -0.0811}, "griffon-marche.gif": {"scale": 1.0, "cx_norm": 0.0, "cy_norm": -0.0752}, "griffon-repos.gif": {"scale": 1.0, "cx_norm": 0.0, "cy_norm": -0.0742}, "hippogriffe-course.gif": {"scale": 1.0, "cx_norm": -0.001, "cy_norm": -0.0811}, "hippogriffe-marche.gif": {"scale": 1.0, "cx_norm": 0.0, "cy_norm": -0.0752}, "hippogriffe-repos.gif": {"scale": 1.0, "cx_norm": 0.0, "cy_norm": -0.0742}, "lutin-course.gif": {"scale": 1.0, "cx_norm": 0.0, "cy_norm": -0.0371}, "lutin-marche.gif": {"scale": 1.0, "cx_norm": 0.001, "cy_norm": -0.0371}, "lutin-repos.gif": {"scale": 1.0, "cx_norm": 0.0, "cy_norm": -0.0381}, "memphré-nage-II.gif": {"scale": 1.0, "cx_norm": -0.001, "cy_norm": -0.1445}, "memphré-nage.gif": {"scale": 1.0, "cx_norm": -0.001, "cy_norm": -0.1191}, "memphré-repos.gif": {"scale": 1.0, "cx_norm": 0.0, "cy_norm": -0.1104}, "nain-jaune-course.gif": {"scale": 1.0, "cx_norm": 0.0, "cy_norm": -0.0508}, "nain-jaune-marche.gif": {"scale": 1.0, "cx_norm": 0.0, "cy_norm": -0.0527}, "nain-jaune-repos.gif": {"scale": 1.0, "cx_norm": 0.0, "cy_norm": -0.0537}, "ponik-nage-II.gif": {"scale": 1.0, "cx_norm": 0.001, "cy_norm": -0.0098}, "ponik-nage.gif": {"scale": 1.0, "cx_norm": 0.0, "cy_norm": -0.0098}, "ponik-repos.gif": {"scale": 1.0, "cx_norm": 0.001, "cy_norm": -0.0098}, "sasquatch-attaque.gif": {"scale": 1.0, "cx_norm": 0.001, "cy_norm": -0.0469}, "sasquatch-course.gif": {"scale": 1.0, "cx_norm": 0.001, "cy_norm": -0.04}, "sasquatch-repos.gif": {"scale": 1.0, "cx_norm": 0.001, "cy_norm": -0.0352}, "sirene-nage-II.gif": {"scale": 1.0, "cx_norm": 0.002, "cy_norm": -0.0273}, "sirene-nage.gif": {"scale": 1.0, "cx_norm": 0.0029, "cy_norm": -0.0166}, "sirene-repos.gif": {"scale": 1.0, "cx_norm": 0.0, "cy_norm": 0.0078}, "windigo-attaque.gif": {"scale": 1.0, "cx_norm": -0.0029, "cy_norm": -0.041}, "windigo-marche.gif": {"scale": 1.0, "cx_norm": -0.0068, "cy_norm": -0.043}, "windigo-repos.gif": {"scale": 1.0, "cx_norm": 0.002, "cy_norm": -0.0479}};
-
-  function fitSpritesInArch() {
-    document.querySelectorAll(".niche").forEach((niche) => {
-      const img = niche.querySelector("img");
-      if (!img) return;
-      const applyFit = () => {
-        const rawSrc = img.getAttribute("src") || "";
-        const fileName = decodeURIComponent(rawSrc.split("/").pop().split("?")[0]);
-        const spec = SPRITE_SPECS[fileName];
-        const nw = img.naturalWidth || (spec ? spec.cw : 512);
-        const nh = img.naturalHeight || (spec ? spec.ch : 512);
-        const nRect = niche.getBoundingClientRect();
-        const boxW = nRect.width || 280;
-        const boxH = nRect.height || 330;
-
-        let scale = spec ? spec.scale : Math.min(1, (boxW * 0.80) / nw, (boxH * 0.66) / nh);
-        if (scale > 1) scale = 1;
-
-        const cxPx = spec ? (spec.cx_norm * nw) : 0;
-        const cyPx = spec ? (spec.cy_norm * nh) : 0;
-
-        img.style.setProperty("--sprite-scale", scale.toFixed(4));
-        img.style.setProperty("--sprite-cx", `${cxPx.toFixed(2)}px`);
-        img.style.setProperty("--sprite-cy", `${cyPx.toFixed(2)}px`);
-      };
-
-      if (img.complete && img.naturalWidth) {
-        applyFit();
-      } else {
-        img.addEventListener("load", applyFit, { once: true });
-      }
-    });
-  }
-
-  fitSpritesInArch();
-  window.addEventListener("resize", fitSpritesInArch);
-
-  const overlay = document.getElementById("gifOverlay");
-  if (!overlay) return;
-  const overlayImg = document.getElementById("gifOverlayImg");
-  let lastTrigger = null;
-
-  function openGif(trigger) {
-    const img = trigger.querySelector("img");
-    const src = trigger.getAttribute("data-gif") || (img ? img.getAttribute("src") : "");
-    const alt = trigger.getAttribute("data-caption") || (img ? img.getAttribute("alt") : "") || "";
-    if (!src) return;
-    lastTrigger = trigger;
-    overlayImg.src = src;
-    overlayImg.alt = alt;
-    overlay.hidden = false;
-    requestAnimationFrame(() => overlay.classList.add("is-open"));
-  }
-
-  function closeGif() {
-    overlay.classList.remove("is-open");
-    overlay.hidden = true;
-    overlayImg.src = "";
-    if (lastTrigger) {
-      lastTrigger.focus();
-      lastTrigger = null;
-    }
-  }
-
-  document.querySelectorAll(".niche-trigger").forEach((btn) => {
-    btn.addEventListener("click", () => openGif(btn));
-  });
-
-  overlay.addEventListener("click", (e) => {
-    if (e.target !== overlayImg) closeGif();
-  });
-
-  overlayImg.addEventListener("click", closeGif);
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !overlay.hidden) closeGif();
-  });
-})();
-</script>
+<script src="animations-perseids.js"></script>
 </body>
 </html>
