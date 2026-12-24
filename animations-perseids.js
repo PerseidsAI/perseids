@@ -41,6 +41,7 @@
     "lutin-course.gif":[512,512,241,218,271,256],
     "lutin-marche.gif":[512,512,242,218,271,256],
     "lutin-repos.gif":[512,512,245,217,267,256],
+    "feu-follet-danse.gif":[512,512,238,225,274,287],
     "memphr\u00e9-nage-II.gif":[512,512,179,133,332,256],
     "memphr\u00e9-nage.gif":[512,512,165,151,346,256],
     "memphr\u00e9-repos.gif":[512,512,170,160,341,256],

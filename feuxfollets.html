@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Les feux follets — Perséides</title>
+  <meta name="description" content="Découvrez les feux follets du folklore québécois, mystérieuses lumières errantes des marais, cimetières et rives du Saint-Laurent, avec leurs animations.">
+  <link rel="canonical" href="https://perseidesai.github.io/perseides/feuxfollets.html">
+  <link rel="icon" type="image/svg+xml" href="assets/img/etoile-filante.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/img/etoile-filante-icon.png">
+  <link rel="preload" href="assets/fonts/nordet-gothic-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/im-fell-english-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/im-fell-english-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/cinzel-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/cinzel-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/eb-garamond-400-italic-grec.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/perseids.jpg" as="image">
+  <link rel="preload" href="assets/img/arche.svg" as="image">
+<style>
+@font-face{font-family:'nordet-gothic';src:url('assets/fonts/nordet-gothic-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"IM Fell English";font-weight:400;font-style:normal;font-display:swap;src:url("assets/fonts/im-fell-english-400.woff2") format("woff2")}
+@font-face{font-family:"IM Fell English";font-weight:400;font-style:italic;font-display:swap;src:url("assets/fonts/im-fell-english-400-italic.woff2") format("woff2")}
+@font-face{font-family:"Cinzel";font-weight:400;font-style:normal;font-display:swap;src:url("assets/fonts/cinzel-400.woff2") format("woff2")}
+@font-face{font-family:"Cinzel";font-weight:700;font-style:normal;font-display:swap;src:url("assets/fonts/cinzel-700.woff2") format("woff2")}
+@font-face{font-family:"EB Garamond";font-weight:400;font-style:italic;font-display:swap;src:url("assets/fonts/eb-garamond-400-italic-grec.woff2") format("woff2");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+:root{color-scheme:dark;--night:#050f1f;--ink:#071326;--slate:#294160;--slate-hi:#3e5775;--mist:#617a98;--frost:#94adcc;--ice:#adc6e5;--snow:#e6eef8;--text:#d2deec;--veil:rgba(4,12,26,.42);--panel:rgba(5,15,31,.93);--band:rgba(4,11,24,.95);--font-gothic:"nordet-gothic","Nordet Gothic","UnifrakturCook","UnifrakturMaguntia","Old English Text MT",serif;--font-body:"IM Fell English","Iowan Old Style",Georgia,"Times New Roman",serif;--font-label:"Cinzel","Trajan Pro",Georgia,serif;--font-greek:"EB Garamond","Times New Roman",serif;--forest:url("assets/img/perseids.jpg");--arch:url("assets/img/arche.svg")}
+*,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth;font-synthesis:none;text-size-adjust:100%}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background-color:var(--night);background-image:linear-gradient(var(--veil),var(--veil)),var(--forest);background-size:auto,250px 250px;background-repeat:repeat;color:var(--text);font-family:var(--font-body);font-size:1.2rem;line-height:1.6}
+::selection{background:var(--slate-hi);color:var(--snow)}a:focus-visible{outline:2px solid var(--ice);outline-offset:4px}section[id]{scroll-margin-top:1.5rem}
+.wrap{width:100%;max-width:1104px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.logo{margin:0;font-family:var(--font-gothic);font-weight:700;font-size:clamp(4.4rem,14vw,7.6rem);line-height:.95;letter-spacing:.01em;color:var(--snow);text-shadow:0 2px 0 #02060e,0 0 26px rgba(0,0,0,.55)}
+.masthead{position:relative;background:var(--band);border-bottom:1px solid var(--slate-hi)}.masthead::after{content:"";position:absolute;left:0;right:0;bottom:5px;height:1px;background:var(--slate)}.masthead .wrap{padding-block:clamp(1.3rem,4vw,2.1rem) 1.2rem;text-align:center}.menu{margin-top:.5rem}.menu ul{display:flex;flex-wrap:wrap;justify-content:center;gap:.2rem 2.2rem;margin:0;padding:0;list-style:none}.menu a{display:inline-block;padding:.55rem .1rem;font:400 .84rem/1 var(--font-label);letter-spacing:.2em;text-transform:uppercase;color:var(--ice);text-decoration:none;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}.menu a:hover{color:var(--snow);border-bottom-color:var(--frost)}
+.stage{padding-block:clamp(1.5rem,4vw,2.75rem)}.page{position:relative;display:grid;gap:clamp(1.75rem,4vw,2.75rem);padding:clamp(1.25rem,5vw,3.25rem);background-color:transparent;background-image:linear-gradient(var(--panel),var(--panel)),var(--forest);background-size:auto,250px 250px;border:1px solid var(--slate-hi);box-shadow:0 28px 60px rgba(0,0,0,.45)}.page::before{content:"";position:absolute;inset:6px;border:1px solid var(--slate);pointer-events:none}.page>*{min-width:0}
+.title{display:grid;gap:.3rem;justify-items:center;text-align:center}.character-name{margin:0;max-width:100%;font-weight:400;font-size:clamp(2.6rem,9.5vw,5.4rem);line-height:1;letter-spacing:.012em;color:var(--snow);overflow-wrap:break-word;text-wrap:balance}
+.greek{margin:0;font:italic 400 1.55rem/1.2 var(--font-greek);letter-spacing:.04em;color:var(--frost)}.lead{margin:.55rem 0 0;font-style:italic;font-size:clamp(1.2rem,3vw,1.45rem);color:var(--ice);text-wrap:balance}
+.rule{display:flex;align-items:center;gap:.9rem}.rule span{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--slate-hi) 35%,var(--slate-hi) 65%,transparent)}.rule i{width:8px;height:8px;border:1px solid var(--frost);transform:rotate(45deg)}
+.plates{display:flex;flex-wrap:wrap;justify-content:center;gap:2.5rem 2rem}.plate{margin:0;width:min(280px,100%);display:grid;justify-items:center;gap:.85rem}.niche{position:relative;width:100%;max-width:280px;aspect-ratio:280/330;background:var(--arch) center/100% 100% no-repeat}.niche-trigger{position:relative;display:block;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:pointer;overflow:hidden}
+.numeral{position:absolute;top:40px;left:0;right:0;text-align:center;font:700 .8rem/1 var(--font-label);letter-spacing:.22em;padding-left:.22em;color:var(--ice);z-index:3}.plate figcaption{display:grid;justify-items:center;text-align:center;line-height:1.3}.plate .pose{font-style:italic;font-size:1.05rem;color:var(--frost)}
+.intro{max-width:620px;margin:0 auto;font-size:1.15rem;line-height:1.75;color:#cbd5e1;text-align:left}
+.cols{display:grid;gap:2.5rem}h2{margin:0 0 .6rem;font:italic 400 clamp(1.7rem,4vw,2.1rem)/1.15 var(--font-body);color:var(--snow);text-wrap:balance}.sheet{margin:0;display:grid}.sheet>div{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:1rem;padding:.7rem 0;border-top:1px solid var(--slate)}.sheet>div:last-child{border-bottom:1px solid var(--slate)}.sheet dt{padding-top:.28rem;font:700 .76rem/1.7 var(--font-label);letter-spacing:.14em;text-transform:uppercase;color:var(--frost)}.sheet dd{margin:0;text-wrap:balance}
+.grc{font-family:var(--font-greek);font-style:italic;color:var(--ice)}sup{line-height:0;font-size:.7em}.origin i,.sheet i,.grc,.nb{hyphens:none;white-space:nowrap}
+@media (min-width:880px){.cols{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0}.cols>section:first-child{padding-right:2.75rem}.cols>section+section{padding-left:2.75rem;border-left:1px solid var(--slate)}}
+@media (max-width:480px){.sheet>div{grid-template-columns:minmax(0,1fr);gap:.1rem}}
+.dropcap{float:left;font-size:4.2rem;line-height:.75;padding-top:3px;padding-right:12px;padding-bottom:0;padding-left:0;font-family:'nordet-gothic',serif;color:#f8fafc;transform:translateY(2px);text-shadow:0 2px 8px rgba(0,0,0,.7)}
+blockquote{margin:2rem auto;max-width:38rem;padding:1rem 1.5rem;border-left:2px solid var(--slate-hi);font-style:italic;color:var(--ice)}blockquote footer{margin-top:.8rem;font-style:normal;font-family:var(--font-label);font-size:.85rem;letter-spacing:.1em;color:var(--frost);text-align:right}
+.foot{position:relative;background:var(--band);border-top:1px solid var(--slate-hi)}.foot::before{content:"";position:absolute;left:0;right:0;top:5px;height:1px;background:var(--slate)}.foot .wrap{display:grid;justify-items:center;gap:.2rem;padding-block:1.7rem 1.9rem;text-align:center}.logo--sm{font-size:2.9rem}.copyright{margin:0;font-style:italic;font-size:1.05rem;color:var(--frost)}
+.logo-link{display:block;color:inherit;text-decoration:none}a.logo{color:var(--snow);text-decoration:none}@media (max-width:480px){.menu ul{gap:.2rem 1.1rem}.menu a{font-size:.78rem;letter-spacing:.14em}}
+</style>
+<link rel="stylesheet" href="animations-perseids.css">
+</head>
+<body>
+<div class="site" lang="fr">
+  <header class="masthead">
+    <div class="wrap">
+      <a href="index.html" class="logo-link"><p class="logo">Perséides</p></a>
+      <nav class="menu" aria-label="Navigation principale">
+        <ul>
+          <li><a href="#feux-follets">Les feux follets</a></li>
+          <li><a href="#créature">Créature</a></li>
+          <li><a href="#origines">Origines</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="stage">
+    <div class="wrap">
+      <div class="page">
+        <section id="feux-follets" class="title" aria-labelledby="nom-personnage">
+          <h1 class="character-name logo" id="nom-personnage">Les feux follets</h1>
+          <p style="font-style: italic; color: var(--frost); opacity: .8; font-size: 0.9em;">Manifestations lumineuses du folklore québécois documentées à l’île d’Orléans, à Trois-Rivières et au Saguenay–Lac-Saint-Jean.</p>
+          <p class="lead">Petites flammes errantes des marais, des cimetières et des chemins isolés.</p>
+        </section>
+        <div class="rule" aria-hidden="true"><span></span><i></i><span></span></div>
+        <div class="plates">
+          <figure class="plate">
+            <div class="niche niche--feu-follet">
+              <span class="numeral" aria-hidden="true">I</span>
+              <button type="button" class="niche-trigger" data-gif="assets/img/feu-follet-danse.gif" data-caption="Feu follet — danse" aria-label="Afficher l’animation Feu follet en danse en grand">
+                <img src="assets/img/feu-follet-danse.gif" width="512" height="512" alt="Feu follet en danse.">
+              </button>
+            </div><figcaption><span class="pose">danse</span></figcaption>
+          </figure>
+        </div>
+        <div id="legende" class="intro">
+          <p><span class="dropcap">D</span>ans les nuits rurales du Québec, au-dessus des marais, des tourbières, des cimetières et des rives, apparaissent de petites flammes ou boules lumineuses vacillantes. D’une lueur blanche, jaunâtre ou bleutée, ces feux follets flottent, dansent, descendent et remontent pour effrayer ou égarer les passants. La tradition populaire y voit tantôt des esprits de la terre ou des manifestations du démon, tantôt les âmes de défunts qui n’ont pas trouvé leur salut — comme celle d’un chrétien passé sept ans sans se confesser.</p>
+          <p>À l’île d’Orléans, les habitants de Beaumont, Saint-Michel et Berthier observaient ces lumières mouvantes sur les grèves — parfois des fanaux de pêcheurs de nuit interprétés de façon surnaturelle. À Trois-Rivières, la légende du père Dargis raconte que des feux follets l’immobilisèrent au milieu du Saint-Laurent avant de prendre le contrôle de son corps et de lui faire danser la polka jusqu’au moulin.</p>
+          <blockquote>
+            <p>Contrairement au simple fantôme lumineux, le feu follet québécois est parfois une personne prisonnière d’une transformation. Pour la délivrer, il faut faire couler une goutte de sang — notamment en l’amenant à se piquer sur un couteau —, faire célébrer des messes ou réciter des prières, tout en gardant l’interdiction absolue de prononcer son nom.</p>
+            <footer>— Synthèse ethnographique : Vincent Pouliot, <em>Les légendes de l’Île d’Orléans</em> (1990), Commission de toponymie du Québec &amp; Conseil québécois du patrimoine vivant</footer>
+          </blockquote>
+        </div>
+        <div class="rule" aria-hidden="true"><span></span><i></i><span></span></div>
+        <div class="cols">
+          <section id="créature" aria-labelledby="titre-créature">
+            <h2 id="titre-créature">Créature</h2>
+            <dl class="sheet">
+              <div><dt>Groupe</dt><dd>Folklore</dd></div>
+              <div><dt>Sous-groupe</dt><dd>Esprit lumineux, âme errante</dd></div>
+              <div><dt>Caractéristiques</dt><dd>Petite flamme ou boule lumineuse vacillante<br>Lumière blanche, jaunâtre ou bleutée<br>Flotte, danse, égare et cherche parfois sa délivrance</dd></div>
+              <div><dt>Habitat</dt><dd>Marais, tourbières, cimetières, bois et rives</dd></div>
+              <div><dt>Proches</dt><dd>Revenant<br>Âme en peine</dd></div>
+            </dl>
+          </section>
+          <section id="origines" aria-labelledby="titre-origines">
+            <h2 id="titre-origines">Origines</h2>
+            <dl class="sheet">
+              <div><dt>Origines</dt><dd>Contes et légendes du Québec (et racines européennes)</dd></div>
+              <div><dt>Région</dt><dd>Québec<br>Île d’Orléans, Trois-Rivières, Saguenay–Lac-Saint-Jean</dd></div>
+              <div><dt>Premières mentions</dt><dd>P. Aubert de Gaspé, <em>Les Anciens Canadiens</em>, 1863<br>C.-E. Rouleau, <em>Légendes canadiennes</em>, 1901<br>V. Pouliot, <em>Les légendes de l’Île d’Orléans</em>, 1990<br>Conseil québécois du patrimoine vivant, 1995</dd></div>
+            </dl>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="foot" id="mainFooter">
+    <div class="wrap">
+      <a href="index.html" class="logo logo--sm">Perséides</a>
+      <p class="copyright">&copy; 2026 Perséides. Tous droits réservés.</p>
+    </div>
+  </footer>
+</div>
+<script src="animations-perseids.js" defer></script>
+</body>
+</html>
