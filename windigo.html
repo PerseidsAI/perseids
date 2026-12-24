@@ -19,16 +19,6 @@
   <link rel="preload" href="assets/img/perseids.jpg" as="image">
   <link rel="preload" href="assets/img/arche.svg" as="image">
 <style>
-/*
-  Plan de design
-  Mise en page : une page posée sur la forêt, colonne centrale symétrique,
-  trois niches en arc brisé pour les trois animations du personnage, à leur taille d'origine.
-  Palette : uniquement des teintes échantillonnées sur le motif de sapins (marine, ardoise, brume).
-  Aucun or, aucun rouge : seul le personnage apporte une couleur chaude.
-  Typo : gothique pour le nom du site, IM Fell English pour le texte, Cinzel pour les petites étiquettes, EB Garamond italique pour le grec.
-*/
-  
-/* 1. Déclaration de la police gothique */
 @font-face {
     font-family: 'nordet-gothic';
     src: url('assets/fonts/nordet-gothic-700.woff2') format('woff2');
@@ -42,285 +32,36 @@
 @font-face{font-family:"Cinzel";font-weight:700;font-style:normal;font-display:swap;src:url("assets/fonts/cinzel-700.woff2") format("woff2")}
 @font-face{font-family:"EB Garamond";font-weight:400;font-style:italic;font-display:swap;src:url("assets/fonts/eb-garamond-400-italic-grec.woff2") format("woff2");unicode-range:U+0370-0377,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
 
-:root{
-  color-scheme:dark;
-  --night:#050f1f;
-  --ink:#071326;
-  --slate:#294160;
-  --slate-hi:#3e5775;
-  --mist:#617a98;
-  --frost:#94adcc;
-  --ice:#adc6e5;
-  --snow:#e6eef8;
-  --text:#d2deec;
-  --veil:rgba(4,12,26,.42);
-  --panel:rgba(5,15,31,.93);
-  --band:rgba(4,11,24,.95);
-  --font-gothic:"nordet-gothic","Nordet Gothic","UnifrakturCook","UnifrakturMaguntia","Old English Text MT",serif;
-  --font-body:"IM Fell English","Iowan Old Style",Georgia,"Times New Roman",serif;
-  --font-label:"Cinzel","Trajan Pro",Georgia,serif;
-  --font-greek:"EB Garamond","Times New Roman",serif;
-  --forest:url("assets/img/perseids.jpg");
-  --arch:url("assets/img/arche.svg");
-}
-
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;font-synthesis:none;text-size-adjust:100%}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-
-body{
-  margin:0;
-  background-color:var(--night);
-  background-image:linear-gradient(var(--veil),var(--veil)),var(--forest);
-  background-size:auto,250px 250px;
-  background-repeat:repeat;
-  color:var(--text);
-  font-family:var(--font-body);
-  font-size:1.2rem;
-  line-height:1.6;
-}
-::selection{background:var(--slate-hi);color:var(--snow)}
-a:focus-visible{outline:2px solid var(--ice);outline-offset:4px}
-section[id]{scroll-margin-top:1.5rem}
-
-.wrap{
-  width:100%;
-  max-width:1104px;
-  margin-inline:auto;
-  padding-left:max(16px,env(safe-area-inset-left,0px));
-  padding-right:max(16px,env(safe-area-inset-right,0px));
-}
-
-/* Nom du site */
-.logo{
-  margin:0;
-  font-family:var(--font-gothic);
-  font-weight:700;
-  font-size:clamp(4.4rem,14vw,7.6rem);
-  line-height:.95;
-  letter-spacing:.01em;
-  color:var(--snow);
-  text-shadow:0 2px 0 #02060e,0 0 26px rgba(0,0,0,.55);
-}
-
-/* Bandeau du haut */
-.masthead{position:relative;background:var(--band);border-bottom:1px solid var(--slate-hi)}
-.masthead::after{content:"";position:absolute;left:0;right:0;bottom:5px;height:1px;background:var(--slate)}
-.masthead .wrap{padding-block:clamp(1.3rem,4vw,2.1rem) 1.2rem;text-align:center}
-.menu{margin-top:.5rem}
-.menu ul{display:flex;flex-wrap:wrap;justify-content:center;gap:.2rem 2.2rem;margin:0;padding:0;list-style:none}
-.menu a{
-  display:inline-block;
-  padding:.55rem .1rem;
-  font:400 .84rem/1 var(--font-label);
-  letter-spacing:.2em;
-  text-transform:uppercase;
-  color:var(--ice);
-  text-decoration:none;
-  border-bottom:1px solid transparent;
-  transition:color .2s,border-color .2s;
-}
-.menu a:hover{color:var(--snow);border-bottom-color:var(--frost)}
-
-/* Page centrale */
-.stage{padding-block:clamp(1.5rem,4vw,2.75rem)}
-.page{
-  position:relative;
-  display:grid;
-  gap:clamp(1.75rem,4vw,2.75rem);
-  padding:clamp(1.25rem,5vw,3.25rem);
-  background-color:transparent;
-  background-image:linear-gradient(var(--panel),var(--panel)),var(--forest);
-  background-size:auto,250px 250px;
-  border:1px solid var(--slate-hi);
-  box-shadow:0 28px 60px rgba(0,0,0,.45);
-}
-.page::before{content:"";position:absolute;inset:6px;border:1px solid var(--slate);pointer-events:none}
-.page>*{min-width:0}
-
-.title{display:grid;gap:.3rem;justify-items:center;text-align:center}
-.character-name{
-  margin:0;
-  max-width:100%;
-  font-weight:400;
-  font-size:clamp(2.6rem,9.5vw,5.4rem);
-  line-height:1;
-  letter-spacing:.012em;
-  color:var(--snow);
-  overflow-wrap:break-word;
-  text-wrap:balance;
-}
-
-.greek{margin:0;font:italic 400 1.55rem/1.2 var(--font-greek);letter-spacing:.04em;color:var(--frost)}
-.lead{margin:.55rem 0 0;font-style:italic;font-size:clamp(1.2rem,3vw,1.45rem);color:var(--ice);text-wrap:balance}
-
-.rule{display:flex;align-items:center;gap:.9rem}
-.rule span{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--slate-hi) 35%,var(--slate-hi) 65%,transparent)}
-.rule i{width:8px;height:8px;border:1px solid var(--frost);transform:rotate(45deg)}
-
-/* Les trois animations du personnage : grandeur maximale sans dépasser les arcs et sans zoomer */
-.plates{display:flex;flex-wrap:wrap;justify-content:center;gap:2.5rem 2rem}
-.plate{margin:0;width:min(280px,100%);display:grid;justify-items:center;gap:.85rem}
-.niche{position:relative;width:100%;max-width:280px;aspect-ratio:280/330;background:var(--arch) center/100% 100% no-repeat}
-.niche-trigger{
-  position:relative;
-  display:block;
-  width:100%;
-  height:100%;
-  padding:0;
-  border:0;
-  background:transparent;
-  cursor:pointer;
-  overflow:hidden;
-}
-.niche-trigger:focus-visible{
-  outline:2px solid var(--ice);
-  outline-offset:3px;
-}
-.niche img{
-  position:absolute;
-  left:50%;
-  top:62%;
-  width:auto;
-  height:auto;
-  max-width:none;
-  object-fit:contain;
-  image-rendering:pixelated;
-  transform:translate(calc(-50% - var(--sprite-cx, 0px) * var(--sprite-scale, 1)), calc(-50% - var(--sprite-cy, 0px) * var(--sprite-scale, 1))) scale(var(--sprite-scale, 1));
-  transform-origin:center center;
-  transition:transform .2s ease,filter .2s ease;
-}
-.niche-trigger:hover img{
-  transform:translate(calc(-50% - var(--sprite-cx, 0px) * var(--sprite-scale, 1)), calc(-50% - var(--sprite-cy, 0px) * var(--sprite-scale, 1))) scale(calc(var(--sprite-scale, 1) * 1.03));
-  filter:brightness(1.06);
-}
-
-/* Affichage du GIF seul en grand sans fenêtre */
-.gif-overlay{
-  position:fixed;
-  inset:0;
-  z-index:1000;
-  display:none;
-  align-items:center;
-  justify-content:center;
-  padding:1.5rem;
-  background:rgba(2,7,16,.88);
-  cursor:pointer;
-}
-.gif-overlay.is-open{display:flex}
-.gif-overlay__img{
-  display:block;
-  max-width:94vw;
-  max-height:92vh;
-  width:auto;
-  height:auto;
-  image-rendering:pixelated;
-  cursor:default;
-}
-
-.numeral{
-  position:absolute;
-  top:40px;
-  left:0;
-  right:0;
-  text-align:center;
-  font:700 .8rem/1 var(--font-label);
-  letter-spacing:.22em;
-  padding-left:.22em;
-  color:var(--ice);
-}
-.plate figcaption{display:grid;justify-items:center;text-align:center;line-height:1.3}
-.plate .pose{font-style:italic;font-size:1.05rem;color:var(--frost)}
-
-/* 2. Style du paragraphe */
-.intro {
-    max-width: 620px;
-    margin: 0 auto;
-    font-size: 1.15rem;
-    line-height: 1.75;
-    color: #cbd5e1;
-    text-align: left;
-}
-
-/* Fiche et origine */
-.cols{display:grid;gap:2.5rem}
-h2{margin:0 0 .6rem;font:italic 400 clamp(1.7rem,4vw,2.1rem)/1.15 var(--font-body);color:var(--snow);text-wrap:balance}
-.sheet{margin:0;display:grid}
-.sheet>div{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:1rem;padding:.7rem 0;border-top:1px solid var(--slate)}
-.sheet>div:last-child{border-bottom:1px solid var(--slate)}
-.sheet dt{padding-top:.28rem;font:700 .76rem/1.7 var(--font-label);letter-spacing:.14em;text-transform:uppercase;color:var(--frost)}
-.sheet dd{margin:0;text-wrap:balance}
-
-.grc{font-family:var(--font-greek);font-style:italic;color:var(--ice)}
-.origin i,.sheet i,.grc,.nb{hyphens:none;white-space:nowrap}
-
-@media (min-width:880px){
-  .cols{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0}
-  .cols>section:first-child{padding-right:2.75rem}
-  .cols>section+section{padding-left:2.75rem;border-left:1px solid var(--slate)}
-}
-@media (max-width:480px){
-  .sheet>div{grid-template-columns:minmax(0,1fr);gap:.1rem}
-}
-
-/* 3. Style de la lettrine gothique */
-.dropcap {
-    float: left;
-    font-size: 4.2rem;
-    line-height: 0.75;
-    padding-top: 3px;
-    padding-right: 12px;
-    padding-bottom: 0;
-    padding-left: 0;
-    font-family: 'nordet-gothic', serif;
-    color: #f8fafc;
-    transform: translateY(2px);
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
-}
-
-blockquote {
-    margin: 2rem auto;
-    max-width: 38rem;
-    padding: 1rem 1.5rem;
-    border-left: 2px solid var(--slate-hi);
-    font-style: italic;
-    color: var(--ice);
-}
-blockquote footer {
-    margin-top: .8rem;
-    font-style: normal;
-    font-family: var(--font-label);
-    font-size: .85rem;
-    letter-spacing: .1em;
-    color: var(--frost);
-    text-align: right;
-}
-
-/* Bandeau du bas */
-.foot{position:relative;background:var(--band);border-top:1px solid var(--slate-hi)}
-.foot::before{content:"";position:absolute;left:0;right:0;top:5px;height:1px;background:var(--slate)}
-.foot .wrap{display:grid;justify-items:center;gap:.2rem;padding-block:1.7rem 1.9rem;text-align:center}
-.logo--sm{font-size:2.9rem}
-.copyright{margin:0;font-style:italic;font-size:1.05rem;color:var(--frost)}
-
-/* Ajustements d'esthétique */
-.logo-link{display:block;color:inherit;text-decoration:none}
-a.logo{color:var(--snow);text-decoration:none}
-@media (max-width:480px){
-  .menu ul{gap:.2rem 1.1rem}
-  .menu a{font-size:.78rem;letter-spacing:.14em}
-}
+:root{color-scheme:dark;--night:#050f1f;--ink:#071326;--slate:#294160;--slate-hi:#3e5775;--mist:#617a98;--frost:#94adcc;--ice:#adc6e5;--snow:#e6eef8;--text:#d2deec;--veil:rgba(4,12,26,.42);--panel:rgba(5,15,31,.93);--band:rgba(4,11,24,.95);--font-gothic:"nordet-gothic","Nordet Gothic","UnifrakturCook","UnifrakturMaguntia","Old English Text MT",serif;--font-body:"IM Fell English","Iowan Old Style",Georgia,"Times New Roman",serif;--font-label:"Cinzel","Trajan Pro",Georgia,serif;--font-greek:"EB Garamond","Times New Roman",serif;--forest:url("assets/img/perseids.jpg");--arch:url("assets/img/arche.svg")}
+*,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth;font-synthesis:none;text-size-adjust:100%}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background-color:var(--night);background-image:linear-gradient(var(--veil),var(--veil)),var(--forest);background-size:auto,250px 250px;background-repeat:repeat;color:var(--text);font-family:var(--font-body);font-size:1.2rem;line-height:1.6}
+::selection{background:var(--slate-hi);color:var(--snow)}a:focus-visible{outline:2px solid var(--ice);outline-offset:4px}section[id]{scroll-margin-top:1.5rem}
+.wrap{width:100%;max-width:1104px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.logo{margin:0;font-family:var(--font-gothic);font-weight:700;font-size:clamp(4.4rem,14vw,7.6rem);line-height:.95;letter-spacing:.01em;color:var(--snow);text-shadow:0 2px 0 #02060e,0 0 26px rgba(0,0,0,.55)}
+.masthead{position:relative;background:var(--band);border-bottom:1px solid var(--slate-hi)}.masthead::after{content:"";position:absolute;left:0;right:0;bottom:5px;height:1px;background:var(--slate)}.masthead .wrap{padding-block:clamp(1.3rem,4vw,2.1rem) 1.2rem;text-align:center}.menu{margin-top:.5rem}.menu ul{display:flex;flex-wrap:wrap;justify-content:center;gap:.2rem 2.2rem;margin:0;padding:0;list-style:none}.menu a{display:inline-block;padding:.55rem .1rem;font:400 .84rem/1 var(--font-label);letter-spacing:.2em;text-transform:uppercase;color:var(--ice);text-decoration:none;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}.menu a:hover{color:var(--snow);border-bottom-color:var(--frost)}
+.stage{padding-block:clamp(1.5rem,4vw,2.75rem)}.page{position:relative;display:grid;gap:clamp(1.75rem,4vw,2.75rem);padding:clamp(1.25rem,5vw,3.25rem);background-color:transparent;background-image:linear-gradient(var(--panel),var(--panel)),var(--forest);background-size:auto,250px 250px;border:1px solid var(--slate-hi);box-shadow:0 28px 60px rgba(0,0,0,.45)}.page::before{content:"";position:absolute;inset:6px;border:1px solid var(--slate);pointer-events:none}.page>*{min-width:0}
+.title{display:grid;gap:.3rem;justify-items:center;text-align:center}.character-name{margin:0;max-width:100%;font-weight:400;font-size:clamp(2.6rem,9.5vw,5.4rem);line-height:1;letter-spacing:.012em;color:var(--snow);overflow-wrap:break-word;text-wrap:balance}
+.greek{margin:0;font:italic 400 1.55rem/1.2 var(--font-greek);letter-spacing:.04em;color:var(--frost)}.lead{margin:.55rem 0 0;font-style:italic;font-size:clamp(1.2rem,3vw,1.45rem);color:var(--ice);text-wrap:balance}
+.rule{display:flex;align-items:center;gap:.9rem}.rule span{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--slate-hi) 35%,var(--slate-hi) 65%,transparent)}.rule i{width:8px;height:8px;border:1px solid var(--frost);transform:rotate(45deg)}
+.plates{display:flex;flex-wrap:wrap;justify-content:center;gap:2.5rem 2rem}.plate{margin:0;width:min(280px,100%);display:grid;justify-items:center;gap:.85rem}.niche{position:relative;width:100%;max-width:280px;aspect-ratio:280/330;background:var(--arch) center/100% 100% no-repeat}.niche-trigger{position:relative;display:block;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:pointer;overflow:hidden}
+.numeral{position:absolute;top:40px;left:0;right:0;text-align:center;font:700 .8rem/1 var(--font-label);letter-spacing:.22em;padding-left:.22em;color:var(--ice);z-index:3}.plate figcaption{display:grid;justify-items:center;text-align:center;line-height:1.3}.plate .pose{font-style:italic;font-size:1.05rem;color:var(--frost)}
+.intro{max-width:620px;margin:0 auto;font-size:1.15rem;line-height:1.75;color:#cbd5e1;text-align:left}
+.cols{display:grid;gap:2.5rem}h2{margin:0 0 .6rem;font:italic 400 clamp(1.7rem,4vw,2.1rem)/1.15 var(--font-body);color:var(--snow);text-wrap:balance}.sheet{margin:0;display:grid}.sheet>div{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:1rem;padding:.7rem 0;border-top:1px solid var(--slate)}.sheet>div:last-child{border-bottom:1px solid var(--slate)}.sheet dt{padding-top:.28rem;font:700 .76rem/1.7 var(--font-label);letter-spacing:.14em;text-transform:uppercase;color:var(--frost)}.sheet dd{margin:0;text-wrap:balance}
+.grc{font-family:var(--font-greek);font-style:italic;color:var(--ice)}.origin i,.sheet i,.grc,.nb{hyphens:none;white-space:nowrap}
+@media (min-width:880px){.cols{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0}.cols>section:first-child{padding-right:2.75rem}.cols>section+section{padding-left:2.75rem;border-left:1px solid var(--slate)}}
+@media (max-width:480px){.sheet>div{grid-template-columns:minmax(0,1fr);gap:.1rem}}
+.dropcap{float:left;font-size:4.2rem;line-height:.75;padding-top:3px;padding-right:12px;padding-bottom:0;padding-left:0;font-family:'nordet-gothic',serif;color:#f8fafc;transform:translateY(2px);text-shadow:0 2px 8px rgba(0,0,0,.7)}
+blockquote{margin:2rem auto;max-width:38rem;padding:1rem 1.5rem;border-left:2px solid var(--slate-hi);font-style:italic;color:var(--ice)}blockquote footer{margin-top:.8rem;font-style:normal;font-family:var(--font-label);font-size:.85rem;letter-spacing:.1em;color:var(--frost);text-align:right}
+.foot{position:relative;background:var(--band);border-top:1px solid var(--slate-hi)}.foot::before{content:"";position:absolute;left:0;right:0;top:5px;height:1px;background:var(--slate)}.foot .wrap{display:grid;justify-items:center;gap:.2rem;padding-block:1.7rem 1.9rem;text-align:center}.logo--sm{font-size:2.9rem}.copyright{margin:0;font-style:italic;font-size:1.05rem;color:var(--frost)}
+.logo-link{display:block;color:inherit;text-decoration:none}a.logo{color:var(--snow);text-decoration:none}@media (max-width:480px){.menu ul{gap:.2rem 1.1rem}.menu a{font-size:.78rem;letter-spacing:.14em}}
 </style>
+<link rel="stylesheet" href="animations-perseids.css">
 </head>
-
 <body>
 <div class="site" lang="fr">
-
-  <header class="masthead">    
-    <div class="wrap">      
-      <a href="index.html" class="logo-link">
-        <p class="logo">Perséides</p>
-      </a>
+  <header class="masthead">
+    <div class="wrap">
+      <a href="index.html" class="logo-link"><p class="logo">Perséides</p></a>
       <nav class="menu" aria-label="Navigation principale">
         <ul>
           <li><a href="#windigo">Le Windigo</a></li>
@@ -330,19 +71,15 @@ a.logo{color:var(--snow);text-decoration:none}
       </nav>
     </div>
   </header>
-
   <main class="stage">
     <div class="wrap">
       <div class="page">
-
         <section id="windigo" class="title" aria-labelledby="nom-personnage">
           <h1 class="character-name logo" id="nom-personnage">Le Windigo</h1>
           <p style="font-style: italic; color: var(--frost); opacity: .8; font-size: 0.9em;">Rivière Windigo, tributaire de la rivière Saint-Maurice.</p>
           <p class="lead">Demi-diable d’une légende de la Haute-Mauricie.</p>
         </section>
-
         <div class="rule" aria-hidden="true"><span></span><i></i><span></span></div>
-
         <div class="plates">
           <figure class="plate">
             <div class="niche">
@@ -353,21 +90,14 @@ a.logo{color:var(--snow);text-decoration:none}
             </div><figcaption><span class="pose">attaque</span></figcaption>
           </figure>
         </div>
-
         <div id="legende" class="intro">
-          <p>
-            <span class="dropcap">D</span>ans un rapport de 1894, l’arpenteur A. T. Genest consigne une légende de la rivière Windigo, en Haute-Mauricie : le Windigo se serait réservé cette rivière et y mènerait, au plus fort des ouragans, une chasse fantastique.
-          </p>
-
+          <p><span class="dropcap">D</span>ans un rapport de 1894, l’arpenteur A. T. Genest consigne une légende de la rivière Windigo, en Haute-Mauricie : le Windigo se serait réservé cette rivière et y mènerait, au plus fort des ouragans, une chasse fantastique.</p>
           <blockquote>
-            <p>Une légende […] veut que le Windigo, espèce de demi-diable, ait réservé cette rivière pour son usage exclusif, et qu’il y fasse au plus fort des ouragans une chasse fantasmagorique. Voilà pourquoi [les Autochtones] ne fréquentent point la rivière Windigo. La loutre y règne en paix, se baignant dans les rapides et au pied des chutes ; elle est le seul hôte de ces lieux.
-            </p>
+            <p>Une légende […] veut que le Windigo, espèce de demi-diable, ait réservé cette rivière pour son usage exclusif, et qu’il y fasse au plus fort des ouragans une chasse fantasmagorique. Voilà pourquoi [les Autochtones] ne fréquentent point la rivière Windigo. La loutre y règne en paix, se baignant dans les rapides et au pied des chutes ; elle est le seul hôte de ces lieux.</p>
             <footer>— A. T. Genest, <em>Rapport du Commissaire des terres de la Couronne de la province de Québec</em> (1894)</footer>
           </blockquote>
         </div>
-
         <div class="rule" aria-hidden="true"><span></span><i></i><span></span></div>
-
         <div class="cols">
           <section id="créature" aria-labelledby="titre-créature">
             <h2 id="titre-créature">Créature</h2>
@@ -378,7 +108,6 @@ a.logo{color:var(--snow);text-decoration:none}
               <div><dt>Habitat</dt><dd>Rivière Windigo</dd></div>
             </dl>
           </section>
-
           <section id="origines" aria-labelledby="titre-origines">
             <h2 id="titre-origines">Origines</h2>
             <dl class="sheet">
@@ -388,105 +117,16 @@ a.logo{color:var(--snow);text-decoration:none}
             </dl>
           </section>
         </div>
-
       </div>
     </div>
   </main>
-
-  <footer class="foot" id="mainFooter"> 
-    <div class="wrap">  
-      <a href="index.html" class="logo logo--sm">Perséides</a>  
-      <p class="copyright">&copy; 2026 Perséides. Tous droits réservés.</p>  
+  <footer class="foot" id="mainFooter">
+    <div class="wrap">
+      <a href="index.html" class="logo logo--sm">Perséides</a>
+      <p class="copyright">&copy; 2026 Perséides. Tous droits réservés.</p>
     </div>
   </footer>
-
 </div>
-
-<div class="gif-overlay" id="gifOverlay" role="dialog" aria-modal="true" aria-label="Aperçu du GIF" hidden>
-  <img class="gif-overlay__img" id="gifOverlayImg" src="" alt="">
-</div>
-
-<script>
-(function () {
-  const SPRITE_SPECS = {"arbre-attaque.gif": {"scale": 0.6935, "cx_norm": 0.0005, "cy_norm": -0.145}, "arbre-dégât.gif": {"scale": 0.7157, "cx_norm": -0.0005, "cy_norm": -0.1382}, "arbre-repos.gif": {"scale": 0.7232, "cx_norm": 0.0, "cy_norm": -0.145}, "cheval-marin-nage-II.gif": {"scale": 1.0, "cx_norm": 0.001, "cy_norm": -0.0635}, "cheval-marin-nage.gif": {"scale": 1.0, "cx_norm": 0.0, "cy_norm": -0.0605}, "cheval-marin-repos.gif": {"scale": 1.0, "cx_norm": 0.0, "cy_norm": -0.0615}, "dame-blanche-pleure.gif": {"scale": 1.0, "cx_norm": 0.0, "cy_norm": -0.0742}, "dame-blanche-repos.gif": {"scale": 1.0, "cx_norm": 0.0, "cy_norm": -0.0791}, "dame-blanche-vol.gif": {"scale": 1.0, "cx_norm": -0.001, "cy_norm": -0.0557}, "gnome-course.gif": {"scale": 1.0, "cx_norm": -0.0039, "cy_norm": 0.0137}, "gnome-marche.gif": {"scale": 1.0, "cx_norm": 0.002, "cy_norm": 0.0107}, "gnome-repos.gif": {"scale": 1.0, "cx_norm": 0.0, "cy_norm": 0.0049}, "hippogriffe-course.gif": {"scale": 1.0, "cx_norm": -0.001, "cy_norm": -0.0811}, "hippogriffe-marche.gif": {"scale": 1.0, "cx_norm": 0.0, "cy_norm": -0.0752}, "hippogriffe-repos.gif": {"scale": 1.0, "cx_norm": 0.0, "cy_norm": -0.0742}, "lutin-course.gif": {"scale": 1.0, "cx_norm": 0.0, "cy_norm": -0.0371}, "lutin-marche.gif": {"scale": 1.0, "cx_norm": 0.001, "cy_norm": -0.0371}, "lutin-repos.gif": {"scale": 1.0, "cx_norm": 0.0, "cy_norm": -0.0381}, "memphré-nage-II.gif": {"scale": 1.0, "cx_norm": -0.001, "cy_norm": -0.1445}, "memphré-nage.gif": {"scale": 1.0, "cx_norm": -0.001, "cy_norm": -0.1191}, "memphré-repos.gif": {"scale": 1.0, "cx_norm": 0.0, "cy_norm": -0.1104}, "nain-jaune-course.gif": {"scale": 1.0, "cx_norm": 0.0, "cy_norm": -0.0508}, "nain-jaune-marche.gif": {"scale": 1.0, "cx_norm": 0.0, "cy_norm": -0.0527}, "nain-jaune-repos.gif": {"scale": 1.0, "cx_norm": 0.0, "cy_norm": -0.0537}, "ponik-nage-II.gif": {"scale": 1.0, "cx_norm": 0.001, "cy_norm": -0.0098}, "ponik-nage.gif": {"scale": 1.0, "cx_norm": 0.0, "cy_norm": -0.0098}, "ponik-repos.gif": {"scale": 1.0, "cx_norm": 0.001, "cy_norm": -0.0098}, "sasquatch-attaque.gif": {"scale": 1.0, "cx_norm": 0.001, "cy_norm": -0.0469}, "sasquatch-course.gif": {"scale": 1.0, "cx_norm": 0.001, "cy_norm": -0.04}, "sasquatch-repos.gif": {"scale": 1.0, "cx_norm": 0.001, "cy_norm": -0.0352}, "sirene-nage-II.gif": {"scale": 1.0, "cx_norm": 0.002, "cy_norm": -0.0273}, "sirene-nage.gif": {"scale": 1.0, "cx_norm": 0.0029, "cy_norm": -0.0166}, "sirene-repos.gif": {"scale": 1.0, "cx_norm": 0.0, "cy_norm": 0.0078}, "windigo-attaque.gif": {"scale": 1.0, "cx_norm": -0.0029, "cy_norm": -0.041}, "windigo-marche.gif": {"scale": 1.0, "cx_norm": -0.0068, "cy_norm": -0.043}, "windigo-repos.gif": {"scale": 1.0, "cx_norm": 0.002, "cy_norm": -0.0479}};
-
-  function fitSpritesInArch() {
-    document.querySelectorAll(".niche").forEach((niche) => {
-      const img = niche.querySelector("img");
-      if (!img) return;
-      const applyFit = () => {
-        const rawSrc = img.getAttribute("src") || "";
-        const fileName = decodeURIComponent(rawSrc.split("/").pop().split("?")[0]);
-        const spec = SPRITE_SPECS[fileName];
-        const nw = img.naturalWidth || (spec ? spec.cw : 512);
-        const nh = img.naturalHeight || (spec ? spec.ch : 512);
-        const nRect = niche.getBoundingClientRect();
-        const boxW = nRect.width || 280;
-        const boxH = nRect.height || 330;
-
-        let scale = spec ? spec.scale : Math.min(1, (boxW * 0.80) / nw, (boxH * 0.66) / nh);
-        if (scale > 1) scale = 1;
-
-        const cxPx = spec ? (spec.cx_norm * nw) : 0;
-        const cyPx = spec ? (spec.cy_norm * nh) : 0;
-
-        img.style.setProperty("--sprite-scale", scale.toFixed(4));
-        img.style.setProperty("--sprite-cx", `${cxPx.toFixed(2)}px`);
-        img.style.setProperty("--sprite-cy", `${cyPx.toFixed(2)}px`);
-      };
-
-      if (img.complete && img.naturalWidth) {
-        applyFit();
-      } else {
-        img.addEventListener("load", applyFit, { once: true });
-      }
-    });
-  }
-
-  fitSpritesInArch();
-  window.addEventListener("resize", fitSpritesInArch);
-
-  const overlay = document.getElementById("gifOverlay");
-  if (!overlay) return;
-  const overlayImg = document.getElementById("gifOverlayImg");
-  let lastTrigger = null;
-
-  function openGif(trigger) {
-    const img = trigger.querySelector("img");
-    const src = trigger.getAttribute("data-gif") || (img ? img.getAttribute("src") : "");
-    const alt = trigger.getAttribute("data-caption") || (img ? img.getAttribute("alt") : "") || "";
-    if (!src) return;
-    lastTrigger = trigger;
-    overlayImg.src = src;
-    overlayImg.alt = alt;
-    overlay.hidden = false;
-    requestAnimationFrame(() => overlay.classList.add("is-open"));
-  }
-
-  function closeGif() {
-    overlay.classList.remove("is-open");
-    overlay.hidden = true;
-    overlayImg.src = "";
-    if (lastTrigger) {
-      lastTrigger.focus();
-      lastTrigger = null;
-    }
-  }
-
-  document.querySelectorAll(".niche-trigger").forEach((btn) => {
-    btn.addEventListener("click", () => openGif(btn));
-  });
-
-  overlay.addEventListener("click", (e) => {
-    if (e.target !== overlayImg) closeGif();
-  });
-
-  overlayImg.addEventListener("click", closeGif);
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !overlay.hidden) closeGif();
-  });
-})();
-</script>
+<script src="animations-perseids.js" defer></script>
 </body>
 </html>
