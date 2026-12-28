@@ -2,6 +2,8 @@
   // Fit the visible pixels at their original size (never zoomed > 1),
   // targeting ~75% of the arch width/height so they fit cleanly without overflowing.
   const specs = {
+    "araignee-geante-attaque.gif":[512,512,160,195,340,315],
+    "araignee-geante-repos.gif":[512,512,165,200,335,310],
     "arbre-attaque.gif":[512,512,169,158,342,355],
     "arbre-d\u00e9g\u00e2t.gif":[512,512,182,164,331,348],
     "arbre-repos.gif":[512,512,206,158,305,355],
