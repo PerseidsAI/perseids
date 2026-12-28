@@ -40,6 +40,8 @@
     "jacks-mistigris-attaque.gif":[512,512,233,218,278,294],
     "jacks-mistigris-marche.gif":[512,512,234,223,277,289],
     "jacks-mistigris-repos.gif":[512,512,246,220,267,292],
+    "kraken-repos.gif":[512,512,170,160,341,256],
+    "kraken-nage.gif":[512,512,170,160,341,256],
     "lutin-course.gif":[512,512,241,218,271,256],
     "lutin-marche.gif":[512,512,242,218,271,256],
     "lutin-repos.gif":[512,512,245,217,267,256],
