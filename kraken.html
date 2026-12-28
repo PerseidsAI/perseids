@@ -16,7 +16,6 @@
   <link rel="preload" href="assets/img/perseids.jpg" as="image">
   <link rel="preload" href="assets/img/arche.svg" as="image">
 <style>
-/* 1. Déclaration des polices */
 @font-face {
     font-family: 'nordet-gothic';
     src: url('assets/fonts/nordet-gothic-700.woff2') format('woff2');
@@ -135,18 +134,15 @@ section[id]{scroll-margin-top:1.5rem}
   overflow-wrap:break-word;
   text-wrap:balance;
 }
-
-.greek{margin:0;font:italic 400 1.55rem/1.2 var(--font-greek);letter-spacing:.04em;color:var(--frost)}
 .lead{margin:.55rem 0 0;font-style:italic;font-size:clamp(1.2rem,3vw,1.45rem);color:var(--ice);text-wrap:balance}
 
 .rule{display:flex;align-items:center;gap:.9rem}
 .rule span{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--slate-hi) 35%,var(--slate-hi) 65%,transparent)}
 .rule i{width:8px;height:8px;border:1px solid var(--frost);transform:rotate(45deg)}
 
-/* Animation du personnage : grandeur maximale sans dépasser l'arc */
 .plates{display:flex;flex-wrap:wrap;justify-content:center;gap:2.5rem 2rem}
 .plate{margin:0;width:min(280px,100%);display:grid;justify-items:center;gap:.85rem}
-.niche{position:relative;width:100%;max-width:280px;aspect-ratio:280/330;background:var(--arch) center/100% 100% no-repeat}
+.niche{position:relative;width:100%;max-width:280px;aspect-ratio:280/330;background:var(--arch) center/100% 100% no-repeat;overflow:hidden}
 .niche-trigger{
   position:relative;
   display:block;
@@ -156,13 +152,19 @@ section[id]{scroll-margin-top:1.5rem}
   border:0;
   background:transparent;
   cursor:pointer;
-  overflow:hidden;
 }
-.niche-trigger:focus-visible{
-  outline:2px solid var(--ice);
-  outline-offset:3px;
+.niche img{
+  position:absolute;
+  left:50%;
+  top:54%;
+  width:76%;
+  height:76%;
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+  transform:translate(-50%,-50%) scale(var(--sprite-scale, 1));
+  transform-origin:center center;
 }
-
 .numeral{
   position:absolute;
   top:40px;
@@ -177,15 +179,7 @@ section[id]{scroll-margin-top:1.5rem}
 .plate figcaption{display:grid;justify-items:center;text-align:center;line-height:1.3}
 .plate .pose{font-style:italic;font-size:1.05rem;color:var(--frost)}
 
-.intro {
-    max-width: 620px;
-    margin: 0 auto;
-    font-size: 1.15rem;
-    line-height: 1.75;
-    color: #cbd5e1;
-    text-align: left;
-}
-
+.intro{max-width:620px;margin:0 auto;font-size:1.15rem;line-height:1.75;color:#cbd5e1;text-align:left}
 .cols{display:grid;gap:2.5rem}
 h2{margin:0 0 .6rem;font:italic 400 clamp(1.7rem,4vw,2.1rem)/1.15 var(--font-body);color:var(--snow);text-wrap:balance}
 .sheet{margin:0;display:grid}
@@ -194,9 +188,6 @@ h2{margin:0 0 .6rem;font:italic 400 clamp(1.7rem,4vw,2.1rem)/1.15 var(--font-bod
 .sheet dt{padding-top:.28rem;font:700 .76rem/1.7 var(--font-label);letter-spacing:.14em;text-transform:uppercase;color:var(--frost)}
 .sheet dd{margin:0;text-wrap:balance}
 
-.grc{font-family:var(--font-greek);font-style:italic;color:var(--ice)}
-.origin i,.sheet i,.grc,.nb{hyphens:none;white-space:nowrap}
-
 @media (min-width:880px){
   .cols{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0}
   .cols>section:first-child{padding-right:2.75rem}
@@ -204,6 +195,8 @@ h2{margin:0 0 .6rem;font:italic 400 clamp(1.7rem,4vw,2.1rem)/1.15 var(--font-bod
 }
 @media (max-width:480px){
   .sheet>div{grid-template-columns:minmax(0,1fr);gap:.1rem}
+  .menu ul{gap:.2rem 1.1rem}
+  .menu a{font-size:.78rem;letter-spacing:.14em}
 }
 
 .foot{position:relative;background:var(--band);border-top:1px solid var(--slate-hi)}
@@ -211,38 +204,61 @@ h2{margin:0 0 .6rem;font:italic 400 clamp(1.7rem,4vw,2.1rem)/1.15 var(--font-bod
 .foot .wrap{display:grid;justify-items:center;gap:.2rem;padding-block:1.7rem 1.9rem;text-align:center}
 .logo--sm{font-size:2.9rem}
 .copyright{margin:0;font-style:italic;font-size:1.05rem;color:var(--frost)}
-
-.dropcap {
-    float: left;
-    font-size: 4.2rem;
-    line-height: 0.75;
-    padding-top: 3px;
-    padding-right: 12px;
-    padding-bottom: 0;
-    padding-left: 0;
-    font-family: 'nordet-gothic', serif;
-    color: #f8fafc;
-    transform: translateY(2px);
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
-}
-
 .logo-link{display:block;color:inherit;text-decoration:none}
 a.logo{color:var(--snow);text-decoration:none}
-@media (max-width:480px){
-  .menu ul{gap:.2rem 1.1rem}
-  .menu a{font-size:.78rem;letter-spacing:.14em}
+
+.animation-dialog{
+  padding:0;
+  border:none;
+  background:transparent;
+  max-width:min(92vw,768px);
+  max-height:92vh;
+  overflow:visible;
 }
+.animation-dialog::backdrop{background:rgba(2,8,18,.84);backdrop-filter:blur(3px)}
+.animation-stage{
+  position:relative;
+  display:grid;
+  place-items:center;
+  width:min(88vw,768px);
+  aspect-ratio:1/1;
+  background:rgba(5,15,31,.98);
+  border:1px solid var(--slate-hi);
+  box-shadow:0 24px 64px rgba(0,0,0,.75);
+}
+.animation-stage img{
+  width:100%;
+  height:100%;
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+  transform:none;
+}
+.animation-close{
+  position:absolute;
+  top:.65rem;
+  right:.65rem;
+  z-index:2;
+  padding:.4rem .8rem;
+  font:700 .78rem/1 var(--font-label);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--snow);
+  background:rgba(7,19,38,.92);
+  border:1px solid var(--slate-hi);
+  cursor:pointer;
+}
+.animation-close:hover{border-color:var(--frost);background:var(--slate)}
+
+.dropcap{float:left;font-size:4.2rem;line-height:.75;padding:3px 12px 0 0;font-family:'nordet-gothic',serif;color:#f8fafc;transform:translateY(2px);text-shadow:0 2px 8px rgba(0,0,0,.7)}
 </style>
 <link rel="stylesheet" href="animations-perseids.css">
 </head>
 
 <body><div class="site" lang="fr">
-  
-    <header class="masthead">    
-       <div class="wrap">      
-    <a href="index.html" class="logo-link">
-      <p class="logo">Perséides</p>
-    </a>
+  <header class="masthead">
+    <div class="wrap">
+      <a href="index.html" class="logo-link"><p class="logo">Perséides</p></a>
       <nav class="menu" aria-label="Navigation principale">
         <ul>
           <li><a href="#kraken">Le Kraken</a></li>
@@ -256,24 +272,23 @@ a.logo{color:var(--snow);text-decoration:none}
   <main class="stage">
     <div class="wrap">
       <div class="page">
-
         <section id="kraken" class="title" aria-labelledby="nom-personnage">
           <h1 class="character-name logo" id="nom-personnage">Le Kraken</h1>
-          <p style="font-style: italic; color: var(--frost); opacity: .8; font-size: 0.9em;">Étymol. : du norvégien <em>krake</em> (terme désignant un arbre déraciné ou un animal marin difforme / tordu)</p>
+          <p style="font-style:italic;color:var(--frost);opacity:.8;font-size:.9em">Étymol. : du norvégien <em>krake</em> (terme désignant un arbre déraciné ou un animal marin difforme / tordu)</p>
           <p class="lead"><strong>mythol.</strong> Créature fantastique marine issue des légendes scandinaves médiévales, souvent décrite comme un calmar ou une pieuvre géante.</p>
         </section>
 
         <div class="rule" aria-hidden="true"><span></span><i></i><span></span></div>
 
         <div class="plates">
-
           <figure class="plate">
             <div class="niche">
               <span class="numeral" aria-hidden="true">I</span>
-              <button type="button" class="niche-trigger" data-gif="assets/img/kraken-swim.gif" data-caption="Kraken — nage" aria-label="Afficher l’animation Kraken nage en grand">
+              <button type="button" class="niche-trigger" data-gif="assets/img/kraken-nage.gif" data-caption="Kraken — nage" aria-label="Afficher l’animation Kraken nage en grand">
                 <img src="assets/img/kraken-nage.gif" width="512" height="512" alt="Kraken nage.">
               </button>
-            </div><figcaption><span class="pose">nage</span></figcaption>
+            </div>
+            <figcaption><span class="pose">nage</span></figcaption>
           </figure>
         </div>
 
@@ -302,18 +317,16 @@ a.logo{color:var(--snow);text-decoration:none}
             </dl>
           </section>
         </div>
-
       </div>
     </div>
   </main>
 
-  <footer class="foot" id="mainFooter"> 
-    <div class="wrap"> 
-      <a href="#" class="logo logo--sm">Perséides</a> 
-      <p class="copyright">&copy; 2026 Perséides. Tous droits réservés.</p> 
+  <footer class="foot" id="mainFooter">
+    <div class="wrap">
+      <a href="#" class="logo logo--sm">Perséides</a>
+      <p class="copyright">&copy; 2026 Perséides. Tous droits réservés.</p>
     </div>
   </footer>
-
 </div>
 
 <script src="animations-perseids.js"></script>
