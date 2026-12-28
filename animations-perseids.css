@@ -76,16 +76,21 @@
 }
 
 .animation-dialog::backdrop {
-  background: rgba(0, 0, 0, .82);
+  background: rgba(0, 0, 0, .72);
 }
 
 .animation-stage {
   position: relative;
   width: 768px;
   height: 768px;
-  background: #050f1f;
-  border: 1px solid #617a98;
-  box-shadow: 0 0 0 5px #071326, 0 0 0 6px #294160, 0 28px 60px rgba(0, 0, 0, .65);
+  background:
+    radial-gradient(circle at 50% 45%, rgba(173, 198, 229, 0.26), rgba(61, 87, 117, 0.62) 62%, rgba(28, 48, 74, 0.88) 100%),
+    linear-gradient(rgba(25, 46, 74, 0.72), rgba(25, 46, 74, 0.72)),
+    var(--forest, url("assets/img/perseids.jpg"));
+  background-size: cover, auto, 250px 250px;
+  background-position: center, center, center;
+  border: 1px solid #adc6e5;
+  box-shadow: 0 0 0 5px #294160, 0 0 0 6px #617a98, 0 28px 60px rgba(0, 0, 0, .55);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -109,8 +114,8 @@
   right: 12px;
   z-index: 2;
   padding: .4rem .8rem;
-  color: #e6eef8;
-  background: rgba(41, 65, 96, .85);
-  border: 1px solid #617a98;
+  color: #f4f8fd;
+  background: rgba(41, 65, 96, .92);
+  border: 1px solid #adc6e5;
   cursor: pointer;
 }

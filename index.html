@@ -19,7 +19,6 @@
   <link rel="preload" href="assets/img/perseids.jpg" as="image">
   <link rel="preload" href="assets/img/arche.svg" as="image">
 <style>
-/* 1. Déclaration de la police gothique */
 @font-face {
     font-family: 'nordet-gothic';
     src: url('assets/fonts/nordet-gothic-700.woff2') format('woff2');
@@ -95,20 +94,6 @@ a:focus-visible{outline:2px solid var(--ice);outline-offset:4px}
 .masthead{position:relative;background:var(--band);border-bottom:1px solid var(--slate-hi)}
 .masthead::after{content:"";position:absolute;left:0;right:0;bottom:5px;height:1px;background:var(--slate)}
 .masthead .wrap{padding-block:clamp(1.3rem,4vw,2.1rem) 1.2rem;text-align:center}
-.menu{margin-top:.5rem}
-.menu ul{display:flex;flex-wrap:wrap;justify-content:center;gap:.2rem 2.2rem;margin:0;padding:0;list-style:none}
-.menu a{
-  display:inline-block;
-  padding:.55rem .1rem;
-  font:400 .84rem/1 var(--font-label);
-  letter-spacing:.2em;
-  text-transform:uppercase;
-  color:var(--ice);
-  text-decoration:none;
-  border-bottom:1px solid transparent;
-  transition:color .2s,border-color .2s;
-}
-.menu a:hover, .menu a.active{color:var(--snow);border-bottom-color:var(--frost)}
 
 .stage{padding-block:clamp(1.5rem,4vw,2.75rem)}
 .page{
@@ -135,14 +120,12 @@ a:focus-visible{outline:2px solid var(--ice);outline-offset:4px}
   letter-spacing:.012em;
   color:var(--snow);
 }
-
-.lead{margin:.55rem 0 0;font-style:italic;font-size:clamp(1.2rem,3vw,1.45rem);color:var(--ice);text-wrap:balance}
+.subtitle{margin:.4rem 0 0;font-style:italic;font-size:clamp(1.15rem,2.8vw,1.4rem);color:var(--ice)}
 
 .rule{display:flex;align-items:center;gap:.9rem}
 .rule span{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--slate-hi) 35%,var(--slate-hi) 65%,transparent)}
 .rule i{width:8px;height:8px;border:1px solid var(--frost);transform:rotate(45deg)}
 
-/* Grille des créatures : trois par rangée, dernière rangée centrée */
 .bestiary-grid{
   display:flex;
   flex-wrap:wrap;
@@ -162,24 +145,21 @@ a:focus-visible{outline:2px solid var(--ice);outline-offset:4px}
   padding:2rem 1rem;
   background:rgba(7,19,38,0.65);
   border:1px solid var(--slate);
-  text-decoration:none;
   color:inherit;
   transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;
 }
-
 .creature-card:hover{
   transform:translateY(-6px);
   border-color:var(--frost);
   box-shadow:0 12px 32px rgba(0,0,0,0.55);
 }
-
 .creature-card h2{
   margin:.9rem 0 .4rem;
   font:700 2rem/1.1 var(--font-label);
   color:var(--snow);
   letter-spacing:.08em;
 }
-
+.creature-card h2 a{color:inherit;text-decoration:none}
 .creature-card p{
   flex:1;
   margin:0 0 1.2rem;
@@ -187,7 +167,6 @@ a:focus-visible{outline:2px solid var(--ice);outline-offset:4px}
   font-style:italic;
   color:var(--ice);
 }
-
 .btn-consult{
   font:700 .78rem/1 var(--font-label);
   letter-spacing:.18em;
@@ -196,12 +175,6 @@ a:focus-visible{outline:2px solid var(--ice);outline-offset:4px}
   padding:.6rem 1.2rem;
   border:1px solid var(--slate-hi);
   background:rgba(5,15,31,0.8);
-  transition:background .2s, border-color .2s;
-}
-
-.creature-card:hover .btn-consult{
-  background:var(--slate);
-  border-color:var(--frost);
 }
 
 .creature-niche{
@@ -210,313 +183,169 @@ a:focus-visible{outline:2px solid var(--ice);outline-offset:4px}
   max-width:280px;
   aspect-ratio:280/330;
   background:var(--arch) center/100% 100% no-repeat;
+  overflow:hidden;
 }
 
 .creature-niche img{
   position:absolute;
   left:50%;
-  top:62%;
-  width:auto;
-  height:auto;
-  max-width:none;
+  top:54%;
+  width:100%;
+  height:100%;
   object-fit:contain;
-  image-rendering:pixelated;
-  transform:translate(calc(-50% - var(--sprite-cx, 0px) * var(--sprite-scale, 1)), calc(-50% - var(--sprite-cy, 0px) * var(--sprite-scale, 1))) scale(var(--sprite-scale, 1));
+  image-rendering:auto;
+  transform:translate(-50%,-50%) scale(var(--sprite-scale, 1));
   transform-origin:center center;
-  transition:transform .2s ease,filter .2s ease;
 }
 
+.card-preview{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  border:0;
+  background:transparent;
+  cursor:pointer;
+}
 
 .foot{position:relative;background:var(--band);border-top:1px solid var(--slate-hi)}
 .foot::before{content:"";position:absolute;left:0;right:0;top:5px;height:1px;background:var(--slate)}
 .foot .wrap{display:grid;justify-items:center;gap:.2rem;padding-block:1.7rem 1.9rem;text-align:center}
 .logo--sm{font-size:2.9rem}
 .copyright{margin:0;font-style:italic;font-size:1.05rem;color:var(--frost)}
-
-/* Ajustements d'esthétique */
-.logo-link{display:block;color:inherit;text-decoration:none}
 a.logo{color:var(--snow);text-decoration:none}
-@media (max-width:480px){
-  .menu ul{gap:.2rem 1.1rem}
-  .menu a{font-size:.78rem;letter-spacing:.14em}
+
+/* Fenêtre modale carrée sans zoom */
+.animation-dialog{
+  padding:0;
+  border:none;
+  background:transparent;
+  max-width:min(92vw,768px);
+  max-height:92vh;
+  overflow:visible;
 }
-@media (max-width:900px){
-  .creature-card{flex-basis:calc((100% - 1.5rem) / 2)}
+.animation-dialog::backdrop{background:rgba(2,8,18,.84);backdrop-filter:blur(3px)}
+.animation-stage{
+  position:relative;
+  display:grid;
+  place-items:center;
+  width:min(88vw,768px);
+  aspect-ratio:1/1;
+  background:rgba(5,15,31,.98);
+  border:1px solid var(--slate-hi);
+  box-shadow:0 24px 64px rgba(0,0,0,.75);
 }
-@media (max-width:600px){
-  .creature-card{flex-basis:100%}
+.animation-stage img{
+  width:auto;
+  height:auto;
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+  transform:none;
 }
-@media (max-width:480px){
-  .creature-card{padding:1.6rem 1rem}
+.animation-close{
+  position:absolute;
+  top:.65rem;
+  right:.65rem;
+  z-index:2;
+  padding:.4rem .8rem;
+  font:700 .78rem/1 var(--font-label);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--snow);
+  background:rgba(7,19,38,.92);
+  border:1px solid var(--slate-hi);
+  cursor:pointer;
 }
+.animation-close:hover{border-color:var(--frost);background:var(--slate)}
+
+@media (max-width:900px){.creature-card{flex-basis:calc((100% - 1.5rem) / 2)}}
+@media (max-width:600px){.creature-card{flex-basis:100%}}
 </style>
 <link rel="stylesheet" href="animations-perseids.css">
 </head>
 
 <body>
 <div class="site" lang="fr">
-
-  <header class="masthead">    
-      <div class="wrap">    
-    
+  <header class="masthead">
+    <div class="wrap">
       <p class="logo">Perséides</p>
-    
     </div>
   </header>
 
   <main class="stage">
     <div class="wrap">
       <div class="page">
-
-<section class="title">
-  <h1 class="character-name logo">Créatures fantastiques</h1>
-  <p class="subtitle">Des mythes, contes et légendes au jeu vidéo</p>
-</section>
+        <section class="title">
+          <h1 class="character-name logo">Créatures fantastiques</h1>
+          <p class="subtitle">Des mythes, contes et légendes au jeu vidéo</p>
+        </section>
 
         <div class="rule" aria-hidden="true"><span></span><i></i><span></span></div>
 
         <div class="bestiary-grid">
-<!-- <article class="creature-card">
-  <div class="creature-niche">
-    <img src="assets/img/dame-blanche-repos.gif" width="512" height="512" alt="Dame blanche au repos">
-    <button type="button" class="card-preview" aria-label="Afficher l’animation : Dame blanche"></button>
-  </div>
-  <h2><a class="card-link" href="dameblanche.html">Dame blanche</a></h2>
-  <p>Silhouette fantomatique vêtue d'une robe de mariée blanche.</p>
-  <span class="btn-consult" aria-hidden="true">Consulter la fiche &rarr;</span>
-</article>
-<article class="creature-card">
-  <div class="creature-niche">
-    <img src="assets/img/lutin-repos.gif" width="512" height="512" alt="Lutin au repos">
-    <button type="button" class="card-preview" aria-label="Afficher l’animation : Lutins"></button>
-  </div>
-  <h2><a class="card-link" href="lutin.html">Lutins</a></h2>
-  <p>Petits personnages imaginaires malicieux et taquins.</p>
-  <span class="btn-consult" aria-hidden="true">Consulter la fiche &rarr;</span>
-</article>
-<article class="creature-card">
-  <div class="creature-niche">
-    <img src="assets/img/nain-jaune-repos.gif" width="512" height="512" alt="Nain jaune au repos">
-    <button type="button" class="card-preview" aria-label="Afficher l’animation : Nain jaune"></button>
-  </div>
-  <h2><a class="card-link" href="nainjaune.html">Nain jaune</a></h2>
-  <p>Personnage légendaire de très petite taille.</p>
-  <span class="btn-consult" aria-hidden="true">Consulter la fiche &rarr;</span>
-</article>
-<article class="creature-card">
- <div class="creature-niche">
-    <img src="assets/img/gnome-repos.gif" width="512" height="512" alt="Gnome au repos">
-    <button type="button" class="card-preview" aria-label="Afficher l’animation : Gnome"></button>
-  </div>
-  <h2><a class="card-link" href="gnome.html">Gnome</a></h2>
-  <p>Homme de petite taille et difforme.</p>
-  <span class="btn-consult" aria-hidden="true">Consulter la fiche &rarr;</span>
-</article> 
-<article class="creature-card">
-  <div class="creature-niche">
-    <img src="assets/img/cochon-bleu-repos.gif" width="512" height="512" alt="Cochon bleu au repos">
-    <button type="button" class="card-preview" aria-label="Afficher l’animation : Cochon bleu"></button>
-  </div>
-  <h2><a class="card-link" href="cochonbleu.html">Cochon bleu</a></h2>
-  <p>Animal fantastique du Saguenay–Lac-Saint-Jean qui poursuit les voyageurs dans la nuit.</p>
-  <span class="btn-consult" aria-hidden="true">Consulter la fiche &rarr;</span>
-</article>
-<article class="creature-card">
-  <div class="creature-niche">
-    <img src="assets/img/chien-volant-repos.gif" width="512" height="512" alt="Chiens volants au repos">
-    <button type="button" class="card-preview" aria-label="Afficher l’animation : Chiens volants"></button>
-  </div>
-  <h2><a class="card-link" href="chiensvolants.html">Chiens volants</a></h2>
-  <p>Meute infernale traversant le ciel nocturne avec des jappements furieux.</p>
-  <span class="btn-consult" aria-hidden="true">Consulter la fiche &rarr;</span>
-</article>
-<article class="creature-card">
-  <div class="creature-niche">
-    <img src="assets/img/cheval-noir-repos.gif" width="512" height="512" alt="Cheval noir au repos">
-    <button type="button" class="card-preview" aria-label="Afficher l’animation : Le cheval noir"></button>
-  </div>
-  <h2><a class="card-link" href="chevalnoir.html">Le cheval noir</a></h2>
-  <p>Cheval mystérieux qui prête sa force à la construction des églises.</p>
-  <span class="btn-consult" aria-hidden="true">Consulter la fiche &rarr;</span>
-</article>
-<article class="creature-card">
-  <div class="creature-niche">
-    <img src="assets/img/cheval-marin-repos.gif" width="512" height="512" alt="Cheval marin au repos">
-    <button type="button" class="card-preview" aria-label="Afficher l’animation : Chevaux marins"></button>
-  </div>
-  <h2><a class="card-link" href="chevalmarin.html">Chevaux marins</a></h2>
-  <p>Animaux fabuleux à corps de chevaux et à queue de poisson.</p>
-  <span class="btn-consult" aria-hidden="true">Consulter la fiche &rarr;</span>
-</article>
-<article class="creature-card">
-  <div class="creature-niche">
-    <img src="assets/img/memphré-repos.gif" width="512" height="512" alt="Memphré au repos">
-    <button type="button" class="card-preview" aria-label="Afficher l’animation : Memphré"></button>
-  </div>
-  <h2><a class="card-link" href="memphre.html">Memphré</a></h2>
-  <p>Le monstre du lac Memphrémagog.</p>
-  <span class="btn-consult" aria-hidden="true">Consulter la fiche &rarr;</span>
-</article>
-<article class="creature-card">
-  <div class="creature-niche">
-    <img src="assets/img/ponik-repos.gif" width="512" height="512" alt="Ponik au repos">
-    <button type="button" class="card-preview" aria-label="Afficher l’animation : Ponik"></button>
-  </div>
-  <h2><a class="card-link" href="ponik.html">Ponik</a></h2>
-  <p>Le monstre du lac Pohénégamook.</p>
-  <span class="btn-consult" aria-hidden="true">Consulter la fiche &rarr;</span>
-</article>
-<article class="creature-card">
-  <div class="creature-niche">
-    <img src="assets/img/feu-follet-danse.gif" width="512" height="512" alt="Feu follet danse">
-    <button type="button" class="card-preview" aria-label="Afficher l’animation : feu follet"></button>
-  </div>
-  <h2><a class="card-link" href="feuxfollets.html">Feux follets</a></h2>
-  <p>Petites flammes errantes des marais, des cimetières et des chemins isolés.</p>
-  <span class="btn-consult" aria-hidden="true">Consulter la fiche &rarr;</span>
-</article>
-<article class="creature-card">
-  <div class="creature-niche">
-    <img src="assets/img/windigo-repos.gif" width="512" height="512" alt="Windigo au repos">
-    <button type="button" class="card-preview" aria-label="Afficher l’animation : Windigo"></button>
-  </div>
-  <h2><a class="card-link" href="windigo.html">Windigo</a></h2>
-  <p>Demi-diable d’une légende de la Haute-Mauricie.</p>
-  <span class="btn-consult" aria-hidden="true">Consulter la fiche &rarr;</span>
-</article>
-<article class="creature-card">
-  <div class="creature-niche">
-    <img src="assets/img/jacks-mistigris-repos.gif" width="512" height="512" alt="Jacks Mistigris au repos">
-    <button type="button" class="card-preview" aria-label="Afficher l’animation : Jacks Mistigris"></button>
-  </div>
-  <h2><a class="card-link" href="jacksmistigris.html">Jacks Mistigris</a></h2>
-  <p>Créatures squelettiques et hybrides des chantiers forestiers.</p>
-  <span class="btn-consult" aria-hidden="true">Consulter la fiche &rarr;</span>
-</article>  -->
-<article class="creature-card">
-  <div class="creature-niche">
-    <img src="assets/img/dragon-vol.gif" width="512" height="512" alt="Dragon au vol">
-    <button type="button" class="card-preview" aria-label="Afficher l’animation : Dragon"></button>
-  </div>
-  <h2><a class="card-link" href="dragon.html">Dragon</a></h2>
-  <p>Animal fabuleux généralement représenté sous la forme d'un reptile ailé et griffu qui crache du feu.</p>
-  <span class="btn-consult" aria-hidden="true">Consulter la fiche &rarr;</span>
-</article>
-<!-- <article class="creature-card">
-  <div class="creature-niche">
-    <img src="assets/img/phenix-repos.gif" width="512" height="512" alt="Phénix au repos">
-    <button type="button" class="card-preview" aria-label="Afficher l’animation : Phénix"></button>
-  </div>
-  <h2><a class="card-link" href="phenix.html">Phénix</a></h2>
-  <p>Oiseau fabuleux, qui après avoir vécu plusieurs siècles, pouvait renaître de ses cendres après s'être consumé sur un bûcher.</p>
-  <span class="btn-consult" aria-hidden="true">Consulter la fiche &rarr;</span>
-</article>
- <article class="creature-card">
-  <div class="creature-niche">
-    <img src="assets/img/hippogriffe-repos.gif" width="512" height="512" alt="Hippogriffe au repos">
-    <button type="button" class="card-preview" aria-label="Afficher l’animation : Hippogriffe"></button>
-  </div>
-  <h2><a class="card-link" href="hippogriffe.html">Hippogriffe</a></h2>
-  <p>Animal fabuleux à tête d'aigle et à corps de cheval ailé.</p>
-  <span class="btn-consult" aria-hidden="true">Consulter la fiche &rarr;</span>
-</article> -->
- <article class="creature-card">
-  <div class="creature-niche">
-    <img src="assets/img/griffon-repos.gif" width="512" height="512" alt="Griffon au repos">
-    <button type="button" class="card-preview" aria-label="Afficher l’animation : Griffon"></button>
-  </div>
-  <h2><a class="card-link" href="griffon.html">Griffon</a></h2>
-  <p>Animal fabuleux ailé, à tête d'aigle et à corps de lion.</p>
-  <span class="btn-consult" aria-hidden="true">Consulter la fiche &rarr;</span>
-</article>
-<article class="creature-card">
-  <div class="creature-niche">
-    <img src="assets/img/pegase-repos.gif" width="512" height="512" alt="Pégase au repos">
-    <button type="button" class="card-preview" aria-label="Afficher l’animation : Pégase"></button>
-  </div>
-  <h2><a class="card-link" href="pegase.html">Pégase</a></h2>
-  <p>Cheval ailé divin né du sang de la Gorgone Méduse.</p>
-  <span class="btn-consult" aria-hidden="true">Consulter la fiche &rarr;</span>
-</article>
-<article class="creature-card">
-  <div class="creature-niche">
-    <img src="assets/img/araignee-geante-repos.gif" width="512" height="512" alt="Araignée géante au repos">
-    <button type="button" class="card-preview" aria-label="Afficher l’animation : Araignée géante"></button>
-  </div>
-  <h2><a class="card-link" href="araigneegeante.html">Araignée géante</a></h2>
-  <p>Créature arachnide colossale héritière du mythe d'Arachné, la tisserande transformée en araignée par la déesse Athéna.</p>
-  <span class="btn-consult" aria-hidden="true">Consulter la fiche &rarr;</span>
-</article>
-<article class="creature-card">
-  <div class="creature-niche">
-    <img src="assets/img/kraken-repos.gif" width="512" height="512" alt="Kraken au repos">
-    <button type="button" class="card-preview" aria-label="Afficher l’animation : Kraken"></button>
-  </div>
-  <h2><a class="card-link" href="kraken.html">Kraken</a></h2>
-  <p>Créature fantastique marine issue des légendes scandinaves médiévales, souvent décrite comme un calmar ou une pieuvre géante.</p>
-  <span class="btn-consult" aria-hidden="true">Consulter la fiche &rarr;</span>
-</article>
-<!--  <article class="creature-card">
-  <div class="creature-niche">
-    <img src="assets/img/serpent-de-mer-repos.gif" width="512" height="512" alt="Serpent de mer au repos">
-    <button type="button" class="card-preview" aria-label="Afficher l’animation : Serpent de mer"></button>
-  </div>
-  <h2><a class="card-link" href="serpent-de-mer.html">Serpent de mer</a></h2>
-  <p>Monstre marin fabuleux présentant la forme d’un immense serpent.</p>
-  <span class="btn-consult" aria-hidden="true">Consulter la fiche &rarr;</span>
-</article> 
-<article class="creature-card">
-  <div class="creature-niche">
-    <img src="assets/img/arbre-saigne.gif" width="512" height="512" alt="Arbre au saigne">
-    <button type="button" class="card-preview" aria-label="Afficher l’animation : Arbres qui saignent"></button>
-  </div>
-  <h2><a class="card-link" href="arbresaigne.html">Arbres qui saignent</a></h2>
-  <p>Arbres mystérieux versant un liquide rouge semblable au sang sous les coups de hache.</p>
-  <span class="btn-consult" aria-hidden="true">Consulter la fiche &rarr;</span>
-</article>
-<article class="creature-card">
-  <div class="creature-niche">
-    <img src="assets/img/sirene-repos.gif" width="512" height="512" alt="Sirène au repos">
-    <button type="button" class="card-preview" aria-label="Afficher l’animation : Sirène"></button>
-  </div>
-  <h2><a class="card-link" href="sirene.html">Sirène</a></h2>
-  <p>Être fabuleux au chant mélodieux et mortel.</p>
-  <span class="btn-consult" aria-hidden="true">Consulter la fiche &rarr;</span>
-</article> 
+          <article class="creature-card">
+            <div class="creature-niche">
+              <img src="assets/img/dragon-repos.gif" width="512" height="512" alt="Dragon au repos">
+              <button type="button" class="card-preview" data-gif="assets/img/dragon-repos.gif" aria-label="Afficher l’animation : Dragon"></button>
+            </div>
+            <h2><a class="card-link" href="dragon.html">Dragon</a></h2>
+            <p>Animal fabuleux généralement représenté sous la forme d'un reptile ailé et griffu qui crache du feu.</p>
+            <span class="btn-consult" aria-hidden="true">Consulter la fiche &rarr;</span>
+          </article>
 
-<article class="creature-card">
-  <div class="creature-niche">
-    <img src="assets/img/sasquatch-repos.gif" width="512" height="512" alt="Sasquatch au repos">
-    <button type="button" class="card-preview" aria-label="Afficher l’animation : Sasquatch"></button>
-  </div>
-  <h2><a class="card-link" href="sasquatch.html">Sasquatch</a></h2>
-  <p>Créature mythique, mi-homme, mi-gorille.</p>
-  <span class="btn-consult" aria-hidden="true">Consulter la fiche &rarr;</span>
-</article>
-<article class="creature-card">
-  <div class="creature-niche">
-    <img src="assets/img/serpent-de-mer-repos.gif" width="512" height="512" alt="Jörmungand au repos">
-    <button type="button" class="card-preview" aria-label="Afficher l’animation : Jörmungand"></button>
-  </div>
-  <h2><a class="card-link" href="jormungand.html">Jörmungand</a></h2>
-  <p>Immense serpent marin de la mythologie nordique.</p>
-  <span class="btn-consult" aria-hidden="true">Consulter la fiche &rarr;</span>
-</article> -->
+          <article class="creature-card">
+            <div class="creature-niche">
+              <img src="assets/img/griffon-repos.gif" width="512" height="512" alt="Griffon au repos">
+              <button type="button" class="card-preview" data-gif="assets/img/griffon-repos.gif" aria-label="Afficher l’animation : Griffon"></button>
+            </div>
+            <h2><a class="card-link" href="griffon.html">Griffon</a></h2>
+            <p>Animal fabuleux ailé, à tête d'aigle et à corps de lion.</p>
+            <span class="btn-consult" aria-hidden="true">Consulter la fiche &rarr;</span>
+          </article>
+
+          <article class="creature-card">
+            <div class="creature-niche">
+              <img src="assets/img/pegase-repos.gif" width="512" height="512" alt="Pégase au repos">
+              <button type="button" class="card-preview" data-gif="assets/img/pegase-repos.gif" aria-label="Afficher l’animation : Pégase"></button>
+            </div>
+            <h2><a class="card-link" href="pegase.html">Pégase</a></h2>
+            <p>Cheval ailé divin né du sang de la Gorgone Méduse.</p>
+            <span class="btn-consult" aria-hidden="true">Consulter la fiche &rarr;</span>
+          </article>
+
+          <article class="creature-card">
+            <div class="creature-niche">
+              <img src="assets/img/araignee-geante-repos.gif" width="512" height="512" alt="Araignée géante au repos">
+              <button type="button" class="card-preview" data-gif="assets/img/araignee-geante-repos.gif" aria-label="Afficher l’animation : Araignée géante"></button>
+            </div>
+            <h2><a class="card-link" href="araigneegeante.html">Araignée géante</a></h2>
+            <p>Créature arachnide colossale héritière du mythe d'Arachné, la tisserande transformée en araignée par la déesse Athéna.</p>
+            <span class="btn-consult" aria-hidden="true">Consulter la fiche &rarr;</span>
+          </article>
+
+          <article class="creature-card">
+            <div class="creature-niche">
+              <img src="assets/img/kraken-repos.gif" width="512" height="512" alt="Kraken au repos">
+              <button type="button" class="card-preview" data-gif="assets/img/kraken-repos.gif" aria-label="Afficher l’animation : Kraken"></button>
+            </div>
+            <h2><a class="card-link" href="kraken.html">Kraken</a></h2>
+            <p>Créature fantastique marine issue des légendes scandinaves médiévales, souvent décrite comme un calmar ou une pieuvre géante.</p>
+            <span class="btn-consult" aria-hidden="true">Consulter la fiche &rarr;</span>
+          </article>
         </div>
 
         <div class="rule" aria-hidden="true"><span></span><i></i><span></span></div>
-
       </div>
     </div>
   </main>
-  
-  <footer class="foot" id="mainFooter"> 
-  <div class="wrap"> 
-    <a href="#" class="logo logo--sm">Perséides</a> 
-    <p class="copyright">&copy; 2026 Perséides. Tous droits réservés.</p> 
-  </div>
- </footer>
 
+  <footer class="foot" id="mainFooter">
+    <div class="wrap">
+      <a href="#" class="logo logo--sm">Perséides</a>
+      <p class="copyright">&copy; 2026 Perséides. Tous droits réservés.</p>
+    </div>
+  </footer>
 </div>
 
 <script src="animations-perseids.js"></script>
