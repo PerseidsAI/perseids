@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Araignée géante — Perséides</title>
-  <meta name="description" content="Découvrez l'araignée géante et le mythe d'Arachné, ses origines grecques et ses représentations culturelles, ainsi que ses animations pour le jeu vidéo.">
+  <meta name="description" content="L'Araignée géante dans L'Usure de Charles Rambert (lithographie, 1851) : origines, caractéristiques et animations.">
   <link rel="canonical" href="https://perseidsai.github.io/perseids/araigneegeante.html">
   <link rel="icon" type="image/svg+xml" href="assets/img/arche.svg">
   <link rel="preload" href="assets/fonts/nordet-gothic-700.woff2" as="font" type="font/woff2" crossorigin>
@@ -16,7 +16,6 @@
   <link rel="preload" href="assets/img/perseids.jpg" as="image">
   <link rel="preload" href="assets/img/arche.svg" as="image">
 <style>
-/* 1. Déclaration des polices */
 @font-face {
     font-family: 'nordet-gothic';
     src: url('assets/fonts/nordet-gothic-700.woff2') format('woff2');
@@ -136,17 +135,15 @@ section[id]{scroll-margin-top:1.5rem}
   text-wrap:balance;
 }
 
-.greek{margin:0;font:italic 400 1.55rem/1.2 var(--font-greek);letter-spacing:.04em;color:var(--frost)}
 .lead{margin:.55rem 0 0;font-style:italic;font-size:clamp(1.2rem,3vw,1.45rem);color:var(--ice);text-wrap:balance}
 
 .rule{display:flex;align-items:center;gap:.9rem}
 .rule span{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--slate-hi) 35%,var(--slate-hi) 65%,transparent)}
 .rule i{width:8px;height:8px;border:1px solid var(--frost);transform:rotate(45deg)}
 
-/* Animation du personnage : grandeur maximale sans dépasser l'arc */
 .plates{display:flex;flex-wrap:wrap;justify-content:center;gap:2.5rem 2rem}
 .plate{margin:0;width:min(280px,100%);display:grid;justify-items:center;gap:.85rem}
-.niche{position:relative;width:100%;max-width:280px;aspect-ratio:280/330;background:var(--arch) center/100% 100% no-repeat}
+.niche{position:relative;width:100%;max-width:280px;aspect-ratio:280/330;background:var(--arch) center/100% 100% no-repeat;overflow:hidden}
 .niche-trigger{
   position:relative;
   display:block;
@@ -156,13 +153,17 @@ section[id]{scroll-margin-top:1.5rem}
   border:0;
   background:transparent;
   cursor:pointer;
-  overflow:hidden;
 }
-.niche-trigger:focus-visible{
-  outline:2px solid var(--ice);
-  outline-offset:3px;
+.niche img{
+  position:absolute;
+  left:50%;
+  top:54%;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  transform:translate(-50%,-50%) scale(1.42);
+  transform-origin:center center;
 }
-
 .numeral{
   position:absolute;
   top:40px;
@@ -177,15 +178,7 @@ section[id]{scroll-margin-top:1.5rem}
 .plate figcaption{display:grid;justify-items:center;text-align:center;line-height:1.3}
 .plate .pose{font-style:italic;font-size:1.05rem;color:var(--frost)}
 
-.intro {
-    max-width: 620px;
-    margin: 0 auto;
-    font-size: 1.15rem;
-    line-height: 1.75;
-    color: #cbd5e1;
-    text-align: left;
-}
-
+.intro{max-width:620px;margin:0 auto;font-size:1.15rem;line-height:1.75;color:#cbd5e1;text-align:left}
 .cols{display:grid;gap:2.5rem}
 h2{margin:0 0 .6rem;font:italic 400 clamp(1.7rem,4vw,2.1rem)/1.15 var(--font-body);color:var(--snow);text-wrap:balance}
 .sheet{margin:0;display:grid}
@@ -194,9 +187,6 @@ h2{margin:0 0 .6rem;font:italic 400 clamp(1.7rem,4vw,2.1rem)/1.15 var(--font-bod
 .sheet dt{padding-top:.28rem;font:700 .76rem/1.7 var(--font-label);letter-spacing:.14em;text-transform:uppercase;color:var(--frost)}
 .sheet dd{margin:0;text-wrap:balance}
 
-.grc{font-family:var(--font-greek);font-style:italic;color:var(--ice)}
-.origin i,.sheet i,.grc,.nb{hyphens:none;white-space:nowrap}
-
 @media (min-width:880px){
   .cols{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0}
   .cols>section:first-child{padding-right:2.75rem}
@@ -204,6 +194,8 @@ h2{margin:0 0 .6rem;font:italic 400 clamp(1.7rem,4vw,2.1rem)/1.15 var(--font-bod
 }
 @media (max-width:480px){
   .sheet>div{grid-template-columns:minmax(0,1fr);gap:.1rem}
+  .menu ul{gap:.2rem 1.1rem}
+  .menu a{font-size:.78rem;letter-spacing:.14em}
 }
 
 .foot{position:relative;background:var(--band);border-top:1px solid var(--slate-hi)}
@@ -211,38 +203,18 @@ h2{margin:0 0 .6rem;font:italic 400 clamp(1.7rem,4vw,2.1rem)/1.15 var(--font-bod
 .foot .wrap{display:grid;justify-items:center;gap:.2rem;padding-block:1.7rem 1.9rem;text-align:center}
 .logo--sm{font-size:2.9rem}
 .copyright{margin:0;font-style:italic;font-size:1.05rem;color:var(--frost)}
-
-.dropcap {
-    float: left;
-    font-size: 4.2rem;
-    line-height: 0.75;
-    padding-top: 3px;
-    padding-right: 12px;
-    padding-bottom: 0;
-    padding-left: 0;
-    font-family: 'nordet-gothic', serif;
-    color: #f8fafc;
-    transform: translateY(2px);
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
-}
-
 .logo-link{display:block;color:inherit;text-decoration:none}
 a.logo{color:var(--snow);text-decoration:none}
-@media (max-width:480px){
-  .menu ul{gap:.2rem 1.1rem}
-  .menu a{font-size:.78rem;letter-spacing:.14em}
-}
+
+.dropcap{float:left;font-size:4.2rem;line-height:.75;padding:3px 12px 0 0;font-family:'nordet-gothic',serif;color:#f8fafc;transform:translateY(2px);text-shadow:0 2px 8px rgba(0,0,0,.7)}
 </style>
 <link rel="stylesheet" href="animations-perseids.css">
 </head>
 
 <body><div class="site" lang="fr">
-  
-    <header class="masthead">    
-       <div class="wrap">      
-    <a href="index.html" class="logo-link">
-      <p class="logo">Perséides</p>
-    </a>
+  <header class="masthead">
+    <div class="wrap">
+      <a href="index.html" class="logo-link"><p class="logo">Perséides</p></a>
       <nav class="menu" aria-label="Navigation principale">
         <ul>
           <li><a href="#araignee-geante">L'Araignée géante</a></li>
@@ -256,29 +228,27 @@ a.logo{color:var(--snow);text-decoration:none}
   <main class="stage">
     <div class="wrap">
       <div class="page">
-
         <section id="araignee-geante" class="title" aria-labelledby="nom-personnage">
           <h1 class="character-name logo" id="nom-personnage">L'Araignée géante</h1>
-          <p class="greek" lang="grc">Ἀράχνη / Arákhnē</p>
-          <p style="font-style: italic; color: var(--frost); opacity: .8; font-size: 0.9em;">Étymol. : du grec ancien <span class="grc">ἀράχνη</span> (<em>arákhnē</em>, « araignée »)</p>
-          <p class="lead"><strong>mythol.</strong> Créature arachnide colossale héritière du mythe d'Arachné, la tisserande transformée en araignée par la déesse Athéna.</p>
+          <p style="font-style:italic;color:var(--frost);opacity:.8;font-size:.9em">Réf. : <em>L'Usure</em> — Charles Rambert (lithographie, 1851)</p>
+          <p class="lead"><strong>allég.</strong> Figure arachnide associée à l'usure lente, au temps qui ronge et à l'étreinte patiente dans <em>L'Usure</em> de Charles Rambert.</p>
         </section>
 
         <div class="rule" aria-hidden="true"><span></span><i></i><span></span></div>
 
         <div class="plates">
-
           <figure class="plate">
             <div class="niche">
               <span class="numeral" aria-hidden="true">I</span>
               <button type="button" class="niche-trigger" data-gif="assets/img/araignee-geante-attaque.gif" data-caption="Araignée géante — attaque" aria-label="Afficher l’animation Araignée géante attaque en grand">
                 <img src="assets/img/araignee-geante-attaque.gif" width="512" height="512" alt="Araignée géante attaque.">
               </button>
-            </div><figcaption><span class="pose">attaque</span></figcaption>
+            </div>
+            <figcaption><span class="pose">attaque</span></figcaption>
           </figure>
         </div>
 
-        <p class="intro"><span class="dropcap">J</span>eune tisserande de Lydie réputée pour son talent inégalé, Arachné osa défier Athéna, déesse de l'artisanat et de la sagesse, dans un concours de tapisserie. Si son ouvrage représenta avec insolence les amours trompeuses des dieux, l'orgueil de la mortelle provoqua la colère divine : frappée de la navette ou condamnée après son désespoir, elle fut métamorphosée en araignée afin de tisser sa toile pour l'éternité.</p>
+        <p class="intro"><span class="dropcap">D</span>ans <em>L'Usure</em> de Charles Rambert (lithographie publiée en 1851 chez Blandin pour <em>L'Illustration</em>), l'image de l'araignée sert une allégorie sombre et tenace : celle d'une emprise qui guette et ronge sans hâte, l'affût silencieux et la menace qui se resserre.</p>
 
         <div class="rule" aria-hidden="true"><span></span><i></i><span></span></div>
 
@@ -286,35 +256,33 @@ a.logo{color:var(--snow);text-decoration:none}
           <section id="créature" aria-labelledby="titre-créature">
             <h2 id="titre-créature">Créature</h2>
             <dl class="sheet">
-              <div><dt>Groupe</dt><dd>Créature mythologique</dd></div>
-              <div><dt>Sous-groupe</dt><dd>Arachnide monstrueux</dd></div>
-              <div><dt>Caractéristiques</dt><dd>Tisseuse infatigable, huit pattes, venin, toile piégeuse</dd></div>
-              <div><dt>Symbolique</dt><dd>Hubris (démesure), maîtrise artisanale, fatalité</dd></div>
+              <div><dt>Groupe</dt><dd>Créature fantastique</dd></div>
+              <div><dt>Sous-groupe</dt><dd>Arachnide colossal</dd></div>
+              <div><dt>Caractéristiques</dt><dd>Affût silencieux, huit pattes, fil tenace, assaut brusque</dd></div>
+              <div><dt>Symbolique</dt><dd>Usure du temps, patience, emprise</dd></div>
             </dl>
           </section>
 
           <section id="origines" aria-labelledby="titre-origines">
             <h2 id="titre-origines">Origines</h2>
             <dl class="sheet">
-              <div><dt>Étymologie grecque</dt><dd><span class="grc">ἀράχνη</span> (<em>arákhnē</em>), « araignée »</dd></div>
-              <div><dt>Source majeure</dt><dd>Ovide, <em>Les Métamorphoses</em> (livre VI, <span class="nb">I<sup>er</sup> siècle</span>)</dd></div>
-              <div><dt>Région</dt><dd>Lydie (Colophon / Hypèpes, Asie Mineure)</dd></div>
-              <div><dt>Divinité liée</dt><dd>Athéna (Minerve chez les Romains)</dd></div>
+              <div><dt>Auteur</dt><dd>Charles Rambert</dd></div>
+              <div><dt>Œuvre</dt><dd><em>L'Usure</em> (lithographie, 1851)</dd></div>
+              <div><dt>Impression</dt><dd>Blandin, pour <em>L'Illustration</em> (Paris)</dd></div>
+              <div><dt>Posture</dt><dd>Attaque</dd></div>
             </dl>
           </section>
         </div>
-
       </div>
     </div>
   </main>
 
-  <footer class="foot" id="mainFooter"> 
-    <div class="wrap"> 
-      <a href="#" class="logo logo--sm">Perséides</a> 
-      <p class="copyright">&copy; 2026 Perséides. Tous droits réservés.</p> 
+  <footer class="foot" id="mainFooter">
+    <div class="wrap">
+      <a href="#" class="logo logo--sm">Perséides</a>
+      <p class="copyright">&copy; 2026 Perséides. Tous droits réservés.</p>
     </div>
   </footer>
-
 </div>
 
 <script src="animations-perseids.js"></script>

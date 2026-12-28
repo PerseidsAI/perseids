@@ -194,7 +194,7 @@ a:focus-visible{outline:2px solid var(--ice);outline-offset:4px}
   height:100%;
   object-fit:contain;
   image-rendering:auto;
-  transform:translate(-50%,-50%) scale(var(--sprite-scale, 1));
+  transform:translate(-50%,-50%) scale(1.42);
   transform-origin:center center;
 }
 
@@ -214,50 +214,6 @@ a:focus-visible{outline:2px solid var(--ice);outline-offset:4px}
 .logo--sm{font-size:2.9rem}
 .copyright{margin:0;font-style:italic;font-size:1.05rem;color:var(--frost)}
 a.logo{color:var(--snow);text-decoration:none}
-
-/* Fenêtre modale carrée sans zoom */
-.animation-dialog{
-  padding:0;
-  border:none;
-  background:transparent;
-  max-width:min(92vw,768px);
-  max-height:92vh;
-  overflow:visible;
-}
-.animation-dialog::backdrop{background:rgba(2,8,18,.84);backdrop-filter:blur(3px)}
-.animation-stage{
-  position:relative;
-  display:grid;
-  place-items:center;
-  width:min(88vw,768px);
-  aspect-ratio:1/1;
-  background:rgba(5,15,31,.98);
-  border:1px solid var(--slate-hi);
-  box-shadow:0 24px 64px rgba(0,0,0,.75);
-}
-.animation-stage img{
-  width:auto;
-  height:auto;
-  max-width:100%;
-  max-height:100%;
-  object-fit:contain;
-  transform:none;
-}
-.animation-close{
-  position:absolute;
-  top:.65rem;
-  right:.65rem;
-  z-index:2;
-  padding:.4rem .8rem;
-  font:700 .78rem/1 var(--font-label);
-  letter-spacing:.12em;
-  text-transform:uppercase;
-  color:var(--snow);
-  background:rgba(7,19,38,.92);
-  border:1px solid var(--slate-hi);
-  cursor:pointer;
-}
-.animation-close:hover{border-color:var(--frost);background:var(--slate)}
 
 @media (max-width:900px){.creature-card{flex-basis:calc((100% - 1.5rem) / 2)}}
 @media (max-width:600px){.creature-card{flex-basis:100%}}
@@ -286,8 +242,8 @@ a.logo{color:var(--snow);text-decoration:none}
         <div class="bestiary-grid">
           <article class="creature-card">
             <div class="creature-niche">
-              <img src="assets/img/dragon-repos.gif" width="512" height="512" alt="Dragon au repos">
-              <button type="button" class="card-preview" data-gif="assets/img/dragon-repos.gif" aria-label="Afficher l’animation : Dragon"></button>
+              <img src="assets/img/dragon-vol.gif" width="512" height="512" alt="Dragon au vol">
+              <button type="button" class="card-preview" data-gif="assets/img/dragon-vol.gif" aria-label="Afficher l’animation : Dragon"></button>
             </div>
             <h2><a class="card-link" href="dragon.html">Dragon</a></h2>
             <p>Animal fabuleux généralement représenté sous la forme d'un reptile ailé et griffu qui crache du feu.</p>
@@ -316,6 +272,16 @@ a.logo{color:var(--snow);text-decoration:none}
 
           <article class="creature-card">
             <div class="creature-niche">
+              <img src="assets/img/araignee-geante-repos.gif" width="512" height="512" alt="Araignée géante au repos">
+              <button type="button" class="card-preview" data-gif="assets/img/araignee-geante-repos.gif" aria-label="Afficher l’animation : Araignée géante"></button>
+            </div>
+            <h2><a class="card-link" href="araigneegeante.html">Araignée géante</a></h2>
+            <p>Figure arachnide associée à l'usure lente dans <em>L'Usure</em> de Charles Rambert (lithographie, 1851).</p>
+            <span class="btn-consult" aria-hidden="true">Consulter la fiche &rarr;</span>
+          </article>
+
+          <article class="creature-card">
+            <div class="creature-niche">
               <img src="assets/img/kraken-repos.gif" width="512" height="512" alt="Kraken au repos">
               <button type="button" class="card-preview" data-gif="assets/img/kraken-repos.gif" aria-label="Afficher l’animation : Kraken"></button>
             </div>
@@ -323,18 +289,8 @@ a.logo{color:var(--snow);text-decoration:none}
             <p>Créature fantastique marine issue des légendes scandinaves médiévales, souvent décrite comme un calmar ou une pieuvre géante.</p>
             <span class="btn-consult" aria-hidden="true">Consulter la fiche &rarr;</span>
           </article>
+        </div>
 
-         <article class="creature-card">
-           <div class="creature-niche">
-             <img src="assets/img/araignee-geante-repos.gif" width="512" height="512" alt="Araignée géante au repos">
-             <button type="button" class="card-preview" data-gif="assets/img/araignee-geante-repos.gif" aria-label="Afficher l’animation : Araignée géante"></button>
-           </div>
-           <h2><a class="card-link" href="araigneegeante.html">Araignée géante</a></h2>
-           <p>Créature arachnide colossale héritière du mythe d'Arachné, la tisserande transformée en araignée par la déesse Athéna.</p>
-           <span class="btn-consult" aria-hidden="true">Consulter la fiche &rarr;</span>
-         </article>
-       </div>
-        
         <div class="rule" aria-hidden="true"><span></span><i></i><span></span></div>
       </div>
     </div>
