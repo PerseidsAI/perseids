@@ -119,3 +119,30 @@
   border: 1px solid #adc6e5;
   cursor: pointer;
 }
+
+/* Taille des créatures dans les arches.
+   Griffon, pégase et araignée : taille réelle du GIF (512px), aucun zoom.
+   Dragon : ajusté à l'arche.
+   Les GIF font 512x512 mais la créature n'en occupe qu'une partie :
+   chaque fichier a donc sa largeur (--w), sa hauteur dans l'arche (--t)
+   et le centre réel de la créature dans l'image (--ox, --oy). */
+:is(.creature-niche, .niche) img:is([src*="dragon-"], [src*="griffon-"], [src*="pegase-"], [src*="araignee-geante-"]) {
+  --sprite-width: var(--w);
+  --sprite-x: calc(-1 * var(--ox));
+  --sprite-y: calc(-1 * var(--oy));
+  top: var(--t);
+  transform-origin: var(--ox) var(--oy);
+}
+:is(.creature-niche, .niche) img[src*="dragon-repos.gif"] { --w:min(277px, 101.8%); --t:64.8%; --ox:49.90%; --oy:49.90%; }
+:is(.creature-niche, .niche) img[src*="dragon-vol.gif"] { --w:min(277px, 101.8%); --t:64.8%; --ox:47.66%; --oy:50.78%; }
+:is(.creature-niche, .niche) img[src*="griffon-repos.gif"] { --w:512px; --t:57.6%; --ox:49.90%; --oy:39.26%; }
+:is(.creature-niche, .niche) img[src*="griffon-vol.gif"] { --w:512px; --t:57.6%; --ox:49.90%; --oy:36.72%; }
+:is(.creature-niche, .niche) img[src*="pegase-repos.gif"] { --w:512px; --t:57.6%; --ox:49.90%; --oy:40.72%; }
+:is(.creature-niche, .niche) img[src*="pegase-vol.gif"] { --w:512px; --t:57.6%; --ox:50.10%; --oy:37.40%; }
+:is(.creature-niche, .niche) img[src*="araignee-geante-repos.gif"] { --w:512px; --t:57.6%; --ox:49.90%; --oy:50.10%; }
+:is(.creature-niche, .niche) img[src*="araignee-geante-attaque.gif"] { --w:512px; --t:57.6%; --ox:50.00%; --oy:50.00%; }
+
+/* Pas de zoom au survol pour le griffon, le pégase et l'araignée. */
+:is(.niche .niche-trigger:hover, .creature-card:hover .creature-niche) img:is([src*="griffon-"], [src*="pegase-"], [src*="araignee-geante-"]) {
+  transform: translate(var(--sprite-x), var(--sprite-y));
+}
