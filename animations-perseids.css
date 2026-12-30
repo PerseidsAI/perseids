@@ -146,3 +146,18 @@
 :is(.niche .niche-trigger:hover, .creature-card:hover .creature-niche) img:is([src*="griffon-"], [src*="pegase-"], [src*="araignee-geante-"]) {
   transform: translate(var(--sprite-x), var(--sprite-y));
 }
+
+/* Loup géant : taille réelle du GIF (512px) dans l'arche, ni zoom ni réduction. */
+:is(.creature-niche, .niche) img[src*="loup-geant-"] {
+  --sprite-width: 512px;
+  --sprite-x: -50%;
+  --sprite-y: -50%;
+  top: 57.6%;
+}
+:is(.niche .niche-trigger:hover, .creature-card:hover .creature-niche) img[src*="loup-geant-"] {
+  transform: translate(-50%, -50%);
+}
+/* Petits écrans : loup centré dans le grand carré. */
+@media (max-width: 800px), (max-height: 800px) {
+  .animation-dialog .animation-stage:has(img[src*="loup-geant-"]) { width: 100%; height: 100%; }
+}
