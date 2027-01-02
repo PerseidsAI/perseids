@@ -120,19 +120,15 @@
   cursor: pointer;
 }
 
-/* Loup géant : taille réelle du GIF (512px) dans l'arche, ni zoom ni réduction. */
-:is(.creature-niche, .niche) img[src*="loup-geant-"] {
+/* Taille réelle du GIF (512px) dans l'arche, ni zoom ni réduction, centré comme le GIF. */
+:is(.creature-niche, .niche) :is(img[src*="loup-geant-"], img[src*="phenix-"], img[src*="griffon-"], img[src*="pegase-"], img[src*="araignee-geante-"], img[src*="lion-des-neiges-"], img[src*="kitsune-"]) {
   --sprite-width: 512px;
   --sprite-x: -50%;
   --sprite-y: -50%;
   top: 57.6%;
 }
-:is(.niche .niche-trigger:hover, .creature-card:hover .creature-niche) img[src*="loup-geant-"] {
+:is(.niche .niche-trigger:hover, .creature-card:hover .creature-niche) :is(img[src*="loup-geant-"], img[src*="phenix-"], img[src*="griffon-"], img[src*="pegase-"], img[src*="araignee-geante-"], img[src*="lion-des-neiges-"], img[src*="kitsune-"]) {
   transform: translate(-50%, -50%);
-}
-/* Petits écrans : loup centré dans le grand carré. */
-@media (max-width: 800px), (max-height: 800px) {
-  .animation-dialog .animation-stage:has(img[src*="loup-geant-"]) { width: 100%; height: 100%; }
 }
 
 /* Dragon et kraken : centrés dans l'arche, à la plus grande taille qui reste à l'intérieur de l'arc intérieur. */
@@ -152,3 +148,6 @@
 .bestiary-grid .creature-card { flex: 0 0 min(304px, 100%); }
 .bestiary-grid .creature-niche, .plates .niche { width: min(270px, 100%); max-width: 270px; }
 @media (max-width:600px){ .bestiary-grid .creature-card { padding-inline:0; } }
+
+/* Grand carré : même règle, le GIF reste à 512px même sur petit écran. */
+.animation-dialog .animation-stage :is(img[src*="loup-geant-"], img[src*="phenix-"], img[src*="griffon-"], img[src*="pegase-"], img[src*="araignee-geante-"], img[src*="lion-des-neiges-"], img[src*="kitsune-"]) { width: 512px !important; }
